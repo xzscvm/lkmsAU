@@ -161,5 +161,78 @@ export default function MsnMessenger() {
               <div>
                 <strong>{c.name}</strong>
               </div>
-            <div style={{ fontSize: 10, color: '#445' }}>{c.status}</div>
+              <div style={{ fontSize: 10, color: '#445' }}>{c.status}</div>
+            </button>
+          );
+        })}
+      </aside>
 
+      <section
+        style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+          padding: 8,
+          gap: 6,
+          boxSizing: 'border-box',
+          minWidth: 0,
+        }}
+      >
+        <div
+          style={{
+            background: '#fff',
+            border: '1px solid #7f9db9',
+            padding: '5px 8px',
+            fontSize: 10,
+          }}
+        >
+          Para: <strong>{activeContact.name}</strong> &lt;{activeContact.email}&gt;
+        </div>
+
+        <div
+          style={{
+            flex: 1,
+            background: '#fff',
+            border: '1px solid #7f9db9',
+            padding: 8,
+            overflowY: 'auto',
+          }}
+        >
+          {messages.map((m, idx) => (
+            <div key={idx} style={{ marginBottom: 6 }}>
+              {m.from === 'sistema' ? (
+                <em style={{ color: '#003399' }}>{m.text}</em>
+              ) : (
+                <>
+                  <span style={{ color: '#666', fontSize: 10 }}>[{m.time}] </span>
+                  <strong>{m.from}:</strong> {m.text}
+                </>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <form onSubmit={sendMessage} style={{ display: 'flex', gap: 6 }}>
+          <input
+            type="text"
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            placeholder={`Escribir a ${activeContact.name}...`}
+            style={{
+              flex: 1,
+              border: '1px solid #7f9db9',
+              padding: '4px 6px',
+              fontSize: 11,
+            }}
+          />
+          <button type="button" onClick={triggerNudge} style={{ fontSize: 11 }}>
+            Zumbido
+          </button>
+          <button type="submit" style={{ fontSize: 11, fontWeight: 'bold' }}>
+            Enviar
+          </button>
+        </form>
+      </section>
+    </div>
+  );
+}
