@@ -13,7 +13,7 @@
       font-family: Verdana, Arial, Helvetica, sans-serif;
       font-size: 11px;
       margin: 0;
-      padding: 12px 0 32px;
+      padding: 0 0 32px;
       color: #000;
     }
     a { color: #003399; text-decoration: none; font-weight: bold; }
@@ -24,23 +24,40 @@
       margin: 0 auto;
     }
 
-    /* Barra superior compacta tipo referencia */
-    .ms-topbar {
-      background-color: rgba(245, 245, 245, 0.92);
-      border: 1.5px solid #111;
-      padding: 6px 10px;
-      margin-bottom: 10px;
+    /* Caja azul del logo arriba como antes */
+    .ms-header {
+      background-color: #003399;
+      color: #fff;
+      padding: 8px 12px;
+      box-sizing: border-box;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
+      border: 1.5px solid #111;
+      border-bottom: none;
     }
-    .ms-nav-inline {
+    .ms-logo { display: flex; align-items: center; }
+    .ms-logo-img {
+      height: 64px;
+      max-width: 340px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+    .ms-search input {
+      width: 140px;
+      font-size: 10px;
+    }
+    .ms-nav {
+      background-color: #6699cc;
+      padding: 5px 10px;
+      box-sizing: border-box;
       font-size: 11px;
-      white-space: nowrap;
+      text-align: center;
+      border: 1.5px solid #111;
+      margin-bottom: 12px;
     }
-    .ms-nav-inline a { color: #111; font-weight: normal; margin: 0 4px; }
-    .ms-search input { width: 125px; font-size: 10px; }
+    .ms-nav a { color: #fff; margin: 0 6px; font-weight: normal; }
 
     /* Grid de dos columnas con separación real entre cajas */
     .ms-grid {
@@ -168,19 +185,21 @@
 </head>
 <body>
   <div class="ms-shell">
-    <div class="ms-topbar">
-      <div class="ms-nav-inline">
-        <a href="myspace.html">Home</a> |
-        <a href="#">Browse</a> |
-        <a href="#">Search</a> |
-        <a href="#">Invite</a> |
-        <a href="#">Mail</a> |
-        <a href="#">Blog</a>
+    <div class="ms-header">
+      <div class="ms-logo">
+        <img
+          src="https://i.postimg.cc/QCZm7tYz/Myspace-Logo-2004.png"
+          alt="myspace - a place for friends"
+          class="ms-logo-img"
+        />
       </div>
       <div class="ms-search">
         <input type="text" placeholder="Search MySpace" />
         <button style="font-size:10px;">Search</button>
       </div>
+    </div>
+    <div class="ms-nav">
+      <a href="myspace.html">Home</a> | <a href="#">Browse</a> | <a href="#">Search</a> | <a href="#">Invite</a> | <a href="#">Mail</a> | <a href="#">Blog</a> | <a href="#">Music</a>
     </div>
 
     <div class="ms-grid">
