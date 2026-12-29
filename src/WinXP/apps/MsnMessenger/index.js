@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 const STORAGE_KEY = 'lkms_msn_v1';
 
@@ -41,11 +41,38 @@ const DEFAULT_THREADS = {
     { from: 'ramos444', time: '01:14', text: 'responde ya pesao, q te veo en el myspace' },
     { from: 'modric10_', time: '01:15', text: 'ejj estaba mirando las fotos, calmate' },
   ],
-  carliii_: [{ from: 'carliii_', time: 'ayer', text: 'pasate por el entreno mañana' }],
-  djdiora: [{ from: 'djdiora', time: '1/14', text: 'brate, sigues vivo en camas?' }],
-  edusilva: [{ from: 'edusilva', time: '1/15', text: 'luego te mando el cd' }],
-  nandot: [{ from: 'nandot', time: '1/16', text: 'el mejor nuevo mediocampistaaa' }],
-  mandzkc: [{ from: 'mandzkc', time: '1/15', text: 'pozz desde croacia' }],
+  carliii_: [
+    { from: 'carliii_', time: 'ayer', text: 'Nedostaješ mi, Luka' },
+  ],
+  djdiora: [],
+  edusilva: [
+    { from: 'edusilva', time: '1/15', text: 'hey man, still got that mix CD from training?' },
+  ],
+  nandot: [
+    { from: 'nandot', time: '1/16', text: 'el mejor nuevo mediocampistaaa' },
+  ],
+  mandzkc: [
+    { from: 'mandzkc', time: '1/15', text: 'Dečki te nedostaju, brate' },
+  ],
+};
+
+const SCRIPTED_SEQUENCES = {
+  ramos444: [
+    { from: 'ramos444', time: '01:16', text: 'ya bueno, pero no te duermas que luego no contestas' },
+    { from: 'modric10_', time: '01:17', text: "I'm awake, relax... who else's photos would I even be looking at?" },
+    { from: 'ramos444', time: '01:18', text: 'no sé, tú sabrás, q te veo muy entretenío' },
+    { from: 'modric10_', time: '01:19', text: 'stop being dramatic, come here and send a nudge if you miss me that much' },
+    { from: 'ramos444', time: '01:20', text: 'no me digas dos veces lo del zumbido eh' },
+  ],
+  carliii_: [
+    { from: 'modric10_', time: '01:18', text: 'miss you too man, still feels weird not having you around' },
+  ],
+  edusilva: [
+    { from: 'modric10_', time: '01:19', text: 'yeah still got it in my bag' },
+  ],
+  mandzkc: [
+    { from: 'modric10_', time: '01:20', text: "tell the boys I miss them too, we'll catch up soon" },
+  ],
 };
 
 const SERGIO_REPLIES = [
@@ -83,15 +110,111 @@ export default function MsnMessenger() {
   const [nudge, setNudge] = useState(false);
   const [notice, setNotice] = useState('');
 
+  const [typingLive, setTypingLive] = useState(null); // { contactId, from, time, text }
+  const [sergioReplyTyping, setSergioReplyTyping] = useState(false);
+
+  const runningSeqRef = useRef({});
+  const sergioTimerRef = useRef(null);
+
   useEffect(() => {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(threads));
     } catch (_) {}
   }, [threads]);
 
+  useEffect(() => {
+    return () => {
+      if (sergioTimerRef.current) clearTimeout(sergioTimerRef.current);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!signedIn) return;
+    const seq = SCRIPTED_SEQUENCES[selectedId];
+    if (!seq || seq.length === 0) return;
+    if (runningSeqRef.current[selectedId]) return;
+
+    const currentThread = threads[selectedId] || [];
+    const remaining = seq.filter(
+      (item) => !currentThread.some((m) => m.from === item.from && m.text === item.text)
+    );
+
+    if (remaining.length === 0) {
+      runningSeqRef.current[selectedId] = true;
+      return;
+    }
+
+    runningSeqRef.current[selectedId] = true;
+    let cancelled = false;
+
+    const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+
+    (async () => {
+      for (const step of remaining) {
+        if (cancelled) break;
+
+        if (step.from === 'modric10_') {
+          // Simulación letra por letra de Luka
+          for (let i = 1; i <= step.text.length; i += 1) {
+            if (cancelled) break;
+            setTypingLive({
+              contactId: selectedId,
+              from: step.from,
+              time: step.time,
+              text: step.text.slice(0, i),
+            });
+            await sleep(38);
+          }
+          if (cancelled) break;
+          await sleep(220);
+          setTypingLive(null);
+          setThreads((prev) => {
+            const list = prev[selectedId] || [];
+            if (list.some((m) => m.from === step.from && m.text === step.text)) {
+              return prev;
+            }
+            return {
+              ...prev,
+              [selectedId]: [...list, { from: step.from, time: step.time, text: step.text }],
+            };
+          });
+        } else {
+          // Indicador de escritura de Sergio antes de caer su mensaje
+          setTypingLive({
+            contactId: selectedId,
+            from: step.from,
+            time: step.time,
+            text: '',
+          });
+          await sleep(1100);
+          if (cancelled) break;
+          setTypingLive(null);
+          setThreads((prev) => {
+            const list = prev[selectedId] || [];
+            if (list.some((m) => m.from === step.from && m.text === step.text)) {
+              return prev;
+            }
+            return {
+              ...prev,
+              [selectedId]: [...list, { from: step.from, time: step.time, text: step.text }],
+            };
+          });
+        }
+
+        await sleep(350);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+      setTypingLive((curr) => (curr?.contactId === selectedId ? null : curr));
+    };
+  }, [selectedId, signedIn]);
+
   const activeContact =
     TOP_8_CONTACTS.find((c) => c.id === selectedId) || TOP_8_CONTACTS[0];
   const messages = threads[activeContact.id] || [];
+  const showLiveForActive = typingLive?.contactId === activeContact.id ? typingLive : null;
 
   function formatTime() {
     const d = new Date();
@@ -115,21 +238,32 @@ export default function MsnMessenger() {
     if (!text) return;
 
     const now = formatTime();
+    const targetId = activeContact.id;
     const nextUserMsg = { from: 'modric10_', time: now, text };
 
     setThreads((prev) => {
-      const current = prev[activeContact.id] || [];
-      const updated = [...current, nextUserMsg];
-
-      if (activeContact.id === 'ramos444') {
-        const replyText = SERGIO_REPLIES[current.length % SERGIO_REPLIES.length];
-        updated.push({ from: 'ramos444', time: now, text: replyText });
-      }
-
-      return { ...prev, [activeContact.id]: updated };
+      const current = prev[targetId] || [];
+      return { ...prev, [targetId]: [...current, nextUserMsg] };
     });
-
     setDraft('');
+
+    if (targetId === 'ramos444') {
+      setSergioReplyTyping(true);
+      if (sergioTimerRef.current) clearTimeout(sergioTimerRef.current);
+
+      sergioTimerRef.current = setTimeout(() => {
+        const replyNow = formatTime();
+        setThreads((prev) => {
+          const current = prev.ramos444 || [];
+          const replyText = SERGIO_REPLIES[current.length % SERGIO_REPLIES.length];
+          return {
+            ...prev,
+            ramos444: [...current, { from: 'ramos444', time: replyNow, text: replyText }],
+          };
+        });
+        setSergioReplyTyping(false);
+      }, 1150);
+    }
   }
 
   function triggerNudge() {
@@ -159,7 +293,6 @@ export default function MsnMessenger() {
         boxSizing: 'border-box',
       }}
     >
-      {/* Barra de menú clásica XP */}
       <div
         style={{
           display: 'flex',
@@ -171,11 +304,7 @@ export default function MsnMessenger() {
         }}
       >
         <div style={{ display: 'flex', gap: 10 }}>
-          <button
-            type="button"
-            onClick={() => setSignedIn(false)}
-            style={menuBtnStyle}
-          >
+          <button type="button" onClick={() => setSignedIn(false)} style={menuBtnStyle}>
             File
           </button>
           <button type="button" onClick={triggerNudge} style={menuBtnStyle}>
@@ -249,7 +378,6 @@ export default function MsnMessenger() {
         </div>
       ) : (
         <div style={{ flex: 1, display: 'flex', minHeight: 0 }}>
-          {/* Panel de contactos XP */}
           <aside
             style={{
               width: 190,
@@ -326,7 +454,6 @@ export default function MsnMessenger() {
               })}
             </div>
 
-            {/* I want to... */}
             <div
               style={{
                 background: '#d6e3f7',
@@ -339,39 +466,22 @@ export default function MsnMessenger() {
                 I want to...
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
-                <button
-                  type="button"
-                  onClick={() => appendSystem('Invitación enviada.')}
-                  style={miniActionStyle}
-                >
+                <button type="button" onClick={() => appendSystem('Invitación enviada.')} style={miniActionStyle}>
                   <img src={ICONS.invite} alt="" style={icon12} /> Invite
                 </button>
-                <button
-                  type="button"
-                  onClick={() => appendSystem('Actividad iniciada.')}
-                  style={miniActionStyle}
-                >
+                <button type="button" onClick={() => appendSystem('Actividad iniciada.')} style={miniActionStyle}>
                   <img src={ICONS.activities} alt="" style={icon12} /> Activities
                 </button>
-                <button
-                  type="button"
-                  onClick={() => appendSystem('Juego listo.')}
-                  style={miniActionStyle}
-                >
+                <button type="button" onClick={() => appendSystem('Juego listo.')} style={miniActionStyle}>
                   <img src={ICONS.games} alt="" style={icon12} /> Games
                 </button>
-                <button
-                  type="button"
-                  onClick={() => appendSystem('Regalo enviado.')}
-                  style={miniActionStyle}
-                >
+                <button type="button" onClick={() => appendSystem('Regalo enviado.')} style={miniActionStyle}>
                   <img src={ICONS.gift} alt="" style={icon12} /> Gift
                 </button>
               </div>
             </div>
           </aside>
 
-          {/* Ventana de conversación */}
           <section
             style={{
               flex: 1,
@@ -429,64 +539,44 @@ export default function MsnMessenger() {
                   )}
                 </div>
               ))}
+
+              {showLiveForActive && (
+                <div style={{ marginBottom: 5, color: '#374151' }}>
+                  <span style={{ color: '#666', fontSize: 10 }}>[{showLiveForActive.time}] </span>
+                  <strong>{showLiveForActive.from}:</strong> {showLiveForActive.text}
+                  <span style={{ fontStyle: 'italic', fontSize: 10, marginLeft: 4 }}>
+                    ({showLiveForActive.from} is typing...)
+                  </span>
+                </div>
+              )}
+
+              {activeContact.id === 'ramos444' && sergioReplyTyping && (
+                <div style={{ color: '#4b5563', fontStyle: 'italic', fontSize: 10 }}>
+                  ramos444 is typing...
+                </div>
+              )}
             </div>
 
-            {/* Barra de herramientas del chat */}
             <div style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '0 2px' }}>
-              <button
-                type="button"
-                onClick={() => setFontSize((s) => (s === 11 ? 13 : 11))}
-                style={toolBtnStyle}
-                title="Font"
-              >
+              <button type="button" onClick={() => setFontSize((s) => (s === 11 ? 13 : 11))} style={toolBtnStyle} title="Font">
                 <img src={ICONS.letter} alt="Font" style={icon14} />
               </button>
-              <button
-                type="button"
-                onClick={() => setDraft((d) => `${d} :)`)}
-                style={toolBtnStyle}
-                title="Emoticon"
-              >
+              <button type="button" onClick={() => setDraft((d) => `${d} :)`)} style={toolBtnStyle} title="Emoticon">
                 <img src={ICONS.happy} alt="Happy" style={icon14} />
               </button>
-              <button
-                type="button"
-                onClick={() => setDraft((d) => `${d} ;)`)}
-                style={toolBtnStyle}
-                title="Wink"
-              >
+              <button type="button" onClick={() => setDraft((d) => `${d} ;)`)} style={toolBtnStyle} title="Wink">
                 <img src={ICONS.wink} alt="Wink" style={icon14} />
               </button>
-              <button
-                type="button"
-                onClick={triggerNudge}
-                style={toolBtnStyle}
-                title="Zumbido"
-              >
+              <button type="button" onClick={triggerNudge} style={toolBtnStyle} title="Zumbido">
                 <img src={ICONS.nudge} alt="Nudge" style={icon14} />
               </button>
-              <button
-                type="button"
-                onClick={() => appendSystem('Nota de voz enviada.')}
-                style={toolBtnStyle}
-                title="Voice clip"
-              >
+              <button type="button" onClick={() => appendSystem('Nota de voz enviada.')} style={toolBtnStyle} title="Voice clip">
                 <img src={ICONS.voiceClip} alt="Voice clip" style={icon14} />
               </button>
-              <button
-                type="button"
-                onClick={() => appendSystem('Boceto enviado.')}
-                style={toolBtnStyle}
-                title="Paint"
-              >
+              <button type="button" onClick={() => appendSystem('Boceto enviado.')} style={toolBtnStyle} title="Paint">
                 <img src={ICONS.smallPaint} alt="Paint" style={icon14} />
               </button>
-              <button
-                type="button"
-                onClick={() => appendSystem(`${activeContact.name} bloqueado en sesión.`)}
-                style={toolBtnStyle}
-                title="Block"
-              >
+              <button type="button" onClick={() => appendSystem(`${activeContact.name} bloqueado en sesión.`)} style={toolBtnStyle} title="Block">
                 <img src={ICONS.block} alt="Block" style={icon14} />
               </button>
             </div>
