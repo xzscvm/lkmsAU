@@ -5,315 +5,330 @@
   <title>MySpace.com - ramos444 - 16 - Male - CAMAS, ES</title>
   <style>
     body {
-      background-color: #e5e5e5;
+      background-color: #cfcfcf;
+      background-image: url("https://i.postimg.cc/G2D2NhLX/%E2%81%B0.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       font-family: Verdana, Arial, Helvetica, sans-serif;
       font-size: 11px;
       margin: 0;
-      padding: 0;
+      padding: 12px 0 32px;
       color: #000;
     }
     a { color: #003399; text-decoration: none; font-weight: bold; }
     a:hover { text-decoration: underline; color: #cc0000; }
 
-    .ms-header {
-      background-color: #003399;
-      color: #fff;
+    .ms-shell {
       width: 800px;
       margin: 0 auto;
-      padding: 8px 12px;
+    }
+
+    /* Barra superior compacta tipo referencia */
+    .ms-topbar {
+      background-color: rgba(245, 245, 245, 0.92);
+      border: 1.5px solid #111;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .ms-nav-inline {
+      font-size: 11px;
+      white-space: nowrap;
+    }
+    .ms-nav-inline a { color: #111; font-weight: normal; margin: 0 4px; }
+    .ms-search input { width: 125px; font-size: 10px; }
+
+    /* Grid de dos columnas con separación real entre cajas */
+    .ms-grid {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .ms-left { width: 300px; flex-shrink: 0; }
+    .ms-right { flex: 1; min-width: 0; }
+
+    /* Contenedores flotantes separados */
+    .ms-card {
+      background-color: rgba(236, 236, 236, 0.82);
+      border: 1.5px solid #111;
+      margin-bottom: 12px;
       box-sizing: border-box;
+    }
+    .ms-card-header {
+      background-color: rgba(205, 205, 205, 0.92);
+      border-bottom: 1px solid #111;
+      padding: 4px 8px;
+      font-weight: bold;
+      color: #111;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .ms-logo { display: flex; align-items: center; }
-    .ms-logo-img {
-      height: 64px;
-      max-width: 340px;
-      width: auto;
-      display: block;
-      filter: brightness(0) invert(1);
+    .ms-card-body {
+      padding: 8px;
+      line-height: 1.45;
     }
-    .ms-search input {
-      width: 140px;
-      font-size: 10px;
-    }
-    .ms-nav {
-      background-color: #6699cc;
-      width: 800px;
-      margin: 0 auto;
-      padding: 5px 10px;
-      box-sizing: border-box;
-      font-size: 11px;
-      text-align: center;
-    }
-    .ms-nav a { color: #fff; margin: 0 6px; font-weight: normal; }
 
-    .ms-container {
-      width: 800px;
-      margin: 0 auto;
-      background-color: #fff;
-      padding: 15px;
-      box-sizing: border-box;
-      display: flex;
-      gap: 20px;
-      min-height: 100vh;
-    }
-    .ms-left { width: 300px; flex-shrink: 0; }
-    .ms-right { flex: 1; }
-
-    .profile-name { font-size: 18px; font-weight: bold; margin: 0 0 8px 0; }
-    .profile-top { display: flex; gap: 10px; margin-bottom: 12px; }
+    .profile-name { font-size: 16px; font-weight: bold; margin: 0 0 6px 0; }
+    .profile-top { display: flex; gap: 10px; }
     .profile-pic {
       width: 140px;
       height: 140px;
       object-fit: cover;
-      border: 1px solid #000;
+      border: 1.5px solid #111;
       background: #ddd;
+      flex-shrink: 0;
     }
     .profile-info p { margin: 3px 0; font-size: 10px; }
-    .online-badge { color: #009900; font-weight: bold; margin-top: 8px; display: block; }
+    .online-badge { color: #007700; font-weight: bold; margin-top: 6px; display: block; }
+    .profile-sublinks {
+      border-top: 1px solid #111;
+      margin-top: 8px;
+      padding-top: 5px;
+      font-size: 10px;
+    }
 
-    .blue-box {
-      border: 2px solid #6699cc;
-      margin-bottom: 15px;
-    }
-    .blue-box-header {
-      background-color: #6699cc;
-      color: #fff;
-      font-weight: bold;
-      padding: 4px 6px;
-    }
-    .blue-box-body { padding: 6px; font-size: 10px; }
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 6px 10px;
+      font-size: 10px;
     }
 
-    .orange-box { margin-bottom: 15px; }
-    .orange-header {
-      background-color: #ffcc99;
-      color: #ff6600;
-      font-weight: bold;
-      padding: 4px 8px;
+    .interests-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
     }
-    .orange-body { padding: 8px; line-height: 1.5; }
-    .extended-network {
-      border: 2px solid #000;
-      text-align: center;
-      padding: 15px;
-      font-size: 14px;
+    .interests-table td {
+      vertical-align: top;
+      padding: 2px 4px 2px 0;
+    }
+    .interests-table td:first-child {
+      width: 66px;
       font-weight: bold;
-      margin-bottom: 15px;
+    }
+
+    .network-banner {
+      text-align: center;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: bold;
     }
 
     .top8-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 8px;
       text-align: center;
-      margin-top: 8px;
+      margin-top: 6px;
     }
+    .friend-card { font-size: 10px; }
     .friend-card img {
-      width: 90px;
-      height: 90px;
+      width: 84px;
+      height: 84px;
       object-fit: cover;
-      border: 1px solid #003399;
+      border: 1.5px solid #111;
       display: block;
-      margin: 4px auto 0;
+      margin: 3px auto 0;
       background: #eee;
     }
 
     .comment-row {
       display: flex;
-      margin-bottom: 10px;
-      border: 1px solid #fff;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.55);
+      border: 1px solid #111;
+      padding: 6px;
+      margin-bottom: 8px;
     }
+    .comment-row:last-child { margin-bottom: 0; }
     .comment-user {
-      width: 120px;
-      background-color: #ff9933;
-      padding: 8px;
+      width: 96px;
       text-align: center;
       flex-shrink: 0;
+      font-size: 10px;
     }
     .comment-user img {
-      width: 80px;
-      height: 80px;
+      width: 72px;
+      height: 72px;
       object-fit: cover;
-      border: 1px solid #000;
-      margin-top: 5px;
+      border: 1px solid #111;
+      display: block;
+      margin: 4px auto 0;
       background: #eee;
     }
-    .comment-text {
-      flex: 1;
-      background-color: #f9d6b4;
-      padding: 8px 10px;
-    }
-    .comment-date { font-weight: bold; margin-bottom: 6px; font-size: 10px; }
-
-    .url-box {
-      border: 1px solid #6699cc;
-      padding: 5px;
-      font-size: 10px;
-      margin-bottom: 15px;
-    }
+    .comment-text { flex: 1; font-size: 10px; }
+    .comment-date { font-weight: bold; margin-bottom: 4px; color: #333; }
   </style>
 </head>
 <body>
-
-  <div class="ms-header">
-    <div class="ms-logo">
-      <img
-        src="https://i.postimg.cc/QCZm7tYz/Myspace-Logo-2004.png"
-        alt="myspace - a place for friends"
-        class="ms-logo-img"
-      />
+  <div class="ms-shell">
+    <div class="ms-topbar">
+      <div class="ms-nav-inline">
+        <a href="myspace.html">Home</a> |
+        <a href="#">Browse</a> |
+        <a href="#">Search</a> |
+        <a href="#">Invite</a> |
+        <a href="#">Mail</a> |
+        <a href="#">Blog</a>
+      </div>
+      <div class="ms-search">
+        <input type="text" placeholder="Search MySpace" />
+        <button style="font-size:10px;">Search</button>
+      </div>
     </div>
-    <div class="ms-search">
-      <input type="text" placeholder="Search MySpace" />
-      <button style="font-size:10px;">Search</button>
+
+    <div class="ms-grid">
+      <div class="ms-left">
+        <div class="ms-card">
+          <div class="ms-card-body">
+            <h1 class="profile-name">ramos444</h1>
+            <div class="profile-top">
+              <img class="profile-pic" src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
+              <div class="profile-info">
+                <p><b>Sergio</b><br />3/30/86</p>
+                <p>Male<br />Camas<br />SPAIN</p>
+                <span class="online-badge">● Online Now!</span>
+                <p style="margin-top:8px;">Last Login:<br />1/15/2002</p>
+              </div>
+            </div>
+            <div class="profile-sublinks">
+              View my: <a href="#">Pics</a> | <a href="#">Videos</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">Contacting ramos444</div>
+          <div class="ms-card-body contact-grid">
+            <a href="#">Send Message</a>
+            <a href="#">Forward to Friend</a>
+            <a href="#">Add to Friends</a>
+            <a href="#">Add to Favorites</a>
+            <a href="#">Instant Message</a>
+            <a href="#">Block User</a>
+            <a href="#">Add to Group</a>
+            <a href="#">Rank User</a>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">ramos444's Interests</div>
+          <div class="ms-card-body">
+            <table class="interests-table">
+              <tr><td>General:</td><td>Football, Parties, and Rollerblading</td></tr>
+              <tr><td>Music:</td><td>Estopa, Mägo de Oz, and Oasis</td></tr>
+              <tr><td>Movies:</td><td>The Devil's Backbone, The Spanish Apartment, and Mondays in the Sun</td></tr>
+              <tr><td>Books:</td><td>Manolito Gafotas and Batman</td></tr>
+              <tr><td>Heroes:</td><td>Paolo Maldini</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="ms-right">
+        <div class="ms-card network-banner">
+          ramos444 is in your extended network
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">ramos444's Blurbs</div>
+          <div class="ms-card-body">
+            <p style="margin-top:0;"><b>About me:</b><br />
+            mejor defensor en camas<br />
+            6teen esp/eng<br />
+            TIENES EL PODER DE CREAR COSAS HERMOSAS</p>
+            <p style="margin-bottom:0;"><b>Who I'd like to meet:</b><br />
+            chicos geniales y chicas lindas jajaja</p>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">
+            <span>ramos444's Friend Space (Top 8)</span>
+            <span style="font-weight:normal; font-size:10px;">See all (541)</span>
+          </div>
+          <div class="ms-card-body">
+            <div class="top8-grid">
+              <div class="friend-card">
+                <a href="#">mirian</a>
+                <img src="https://i.postimg.cc/25BSt8TZ/de6152c2ed36e11d1e2bcc7c4e7b7d4c.jpg" alt="mirian" />
+              </div>
+              <div class="friend-card">
+                <a href="#">reneramos</a>
+                <img src="https://i.postimg.cc/pdnLSXkh/𝐷𝑎𝑝h𝑛𝑒-_tsu-en-Tik-Tok.jpg" alt="reneramos" />
+              </div>
+              <div class="friend-card">
+                <a href="#">raúlalbiol</a>
+                <img src="https://i.postimg.cc/sXXwzqQv/Rau-l-Albiol.jpg" alt="raúlalbiol" />
+              </div>
+              <div class="friend-card">
+                <a href="#">nandot</a>
+                <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
+              </div>
+              <div class="friend-card">
+                <a href="#">ballercesc</a>
+                <img src="https://i.postimg.cc/Wb3jK11z/Cesc-Fabregas.jpg" alt="ballercesc" />
+              </div>
+              <div class="friend-card">
+                <a href="#">jnavas16</a>
+                <img src="https://i.postimg.cc/d0TVftn4/Jesus-Navas.jpg" alt="jnavas16" />
+              </div>
+              <div class="friend-card">
+                <a href="#">andrés</a>
+                <img src="https://i.postimg.cc/jjJS1dvN/Copia-de-(5)-3.jpg" alt="andrés" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">
+            <span>ramos444's friends comments</span>
+            <a href="#" style="font-size:10px; font-weight:normal;">Add comment</a>
+          </div>
+          <div class="ms-card-body">
+            <div class="comment-row">
+              <div class="comment-user">
+                <a href="#">nandot</a>
+                <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
+              </div>
+              <div class="comment-text">
+                <div class="comment-date">1/15/2002</div>
+                text me back man i see u online
+              </div>
+            </div>
+
+            <div class="comment-row">
+              <div class="comment-user">
+                <a href="#">mirian</a>
+                <img src="https://i.postimg.cc/25BSt8TZ/de6152c2ed36e11d1e2bcc7c4e7b7d4c.jpg" alt="mirian" />
+              </div>
+              <div class="comment-text">
+                <div class="comment-date">1/15/2002</div>
+                dios mío, tu perfil es tan feo, bro
+              </div>
+            </div>
+
+            <div class="comment-row">
+              <div class="comment-user">
+                <a href="myspace.html">modric10_</a>
+                <img src="https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg" alt="modric10_" />
+              </div>
+              <div class="comment-text">
+                <div class="comment-date">1/15/2002</div>
+                ok ok ya me pasé lol Ej, sta ima? ;)
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="ms-nav">
-    <a href="myspace.html">Home</a> | <a href="#">Browse</a> | <a href="#">Search</a> | <a href="#">Invite</a> | <a href="#">Mail</a> | <a href="#">Blog</a> | <a href="#">Music</a>
-  </div>
-
-  <div class="ms-container">
-    <div class="ms-left">
-      <h1 class="profile-name">ramos444</h1>
-      <div class="profile-top">
-        <img class="profile-pic" src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
-        <div class="profile-info">
-          <p>Sergio<br />3/30/86</p>
-          <p>Male<br />Camas<br />SPAIN</p>
-          <span class="online-badge">● Online Now!</span>
-          <p style="margin-top:8px;">Last Login:<br />1/15/2002</p>
-        </div>
-      </div>
-
-      <div class="blue-box">
-        <div class="blue-box-header">Contacting ramos444</div>
-        <div class="blue-box-body contact-grid">
-          <a href="#">Send Message</a>
-          <a href="#">Forward to Friend</a>
-          <a href="#">Add to Friends</a>
-          <a href="#">Add to Favorites</a>
-          <a href="#">Instant Message</a>
-          <a href="#">Block User</a>
-          <a href="#">Add to Group</a>
-          <a href="#">Rank User</a>
-        </div>
-      </div>
-
-      <div class="url-box">
-        <b>MySpace URL:</b><br />
-        http://www.myspace.com/ramos444
-      </div>
-
-      <div class="blue-box">
-        <div class="blue-box-header">ramos444's Interests</div>
-        <div class="blue-box-body">
-          <p><b>General:</b> Football, Parties, and Rollerblading</p>
-          <p><b>Music:</b> Estopa, Mägo de Oz, and Oasis</p>
-          <p><b>Movies:</b> The Devil's Backbone, The Spanish Apartment, and Mondays in the Sun</p>
-          <p><b>Books:</b> Manolito Gafotas and Batman</p>
-          <p><b>Heroes:</b> Paolo Maldini</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="ms-right">
-      <div class="extended-network">ramos444 is in your extended network</div>
-
-      <div class="orange-box">
-        <div class="orange-header">ramos444's Blurbs</div>
-        <div class="orange-body">
-          <p><b style="color:#ff6600;">About me:</b><br />
-          mejor defensor en camas<br />
-          6teen esp/eng<br />
-          TIENES EL PODER DE CREAR COSAS HERMOSAS</p>
-          <p><b style="color:#ff6600;">Who I'd like to meet:</b><br />
-          chicos geniales y chicas lindas jajaja</p>
-        </div>
-      </div>
-
-      <div class="orange-box">
-        <div class="orange-header">ramos444's Friend Space (Top 8)</div>
-        <div class="orange-body">
-          <b>ramos444 has <span style="color:#cc0000;">541</span> Friends.</b>
-          <div class="top8-grid">
-            <div class="friend-card">
-              <a href="#">mirian</a>
-              <img src="https://i.postimg.cc/25BSt8TZ/de6152c2ed36e11d1e2bcc7c4e7b7d4c.jpg" alt="mirian" />
-            </div>
-            <div class="friend-card">
-              <a href="#">reneramos</a>
-              <img src="https://i.postimg.cc/pdnLSXkh/𝐷𝑎𝑝h𝑛𝑒-_tsu-en-Tik-Tok.jpg" alt="reneramos" />
-            </div>
-            <div class="friend-card">
-              <a href="#">raúlalbiol</a>
-              <img src="https://i.postimg.cc/sXXwzqQv/Rau-l-Albiol.jpg" alt="raúlalbiol" />
-            </div>
-            <div class="friend-card">
-              <a href="#">nandot</a>
-              <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
-            </div>
-            <div class="friend-card">
-              <a href="#">ballercesc</a>
-              <img src="https://i.postimg.cc/Wb3jK11z/Cesc-Fabregas.jpg" alt="ballercesc" />
-            </div>
-            <div class="friend-card">
-              <a href="#">jnavas16</a>
-              <img src="https://i.postimg.cc/d0TVftn4/Jesus-Navas.jpg" alt="jnavas16" />
-            </div>
-            <div class="friend-card">
-              <a href="#">andrés</a>
-              <img src="https://i.postimg.cc/jjJS1dvN/Copia-de-(5)-3.jpg" alt="andrés" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="orange-box">
-        <div class="orange-header">ramos444's friends comments</div>
-        <div class="orange-body">
-          <div class="comment-row">
-            <div class="comment-user">
-              <a href="#">nandot</a>
-              <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
-            </div>
-            <div class="comment-text">
-              <div class="comment-date">1/15/2002</div>
-              text me back man i see u online
-            </div>
-          </div>
-
-          <div class="comment-row">
-            <div class="comment-user">
-              <a href="#">mirian</a>
-              <img src="https://i.postimg.cc/25BSt8TZ/de6152c2ed36e11d1e2bcc7c4e7b7d4c.jpg" alt="mirian" />
-            </div>
-            <div class="comment-text">
-              <div class="comment-date">1/15/2002</div>
-              dios mío, tu perfil es tan feo, bro
-            </div>
-          </div>
-
-          <div class="comment-row">
-            <div class="comment-user">
-              <a href="myspace.html">modric10_</a>
-              <img src="https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg" alt="modric10_" />
-            </div>
-            <div class="comment-text">
-              <div class="comment-date">1/15/2002</div>
-              ok ok ya me pasé lol Ej, sta ima? ;)
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html>
