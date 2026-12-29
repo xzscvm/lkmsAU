@@ -1,7 +1,7 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import styled from 'styled-components';
 
-import { WindowDropDowns, Google } from 'components';
+import { WindowDropDowns } from 'components';
 import dropDownData from './dropDownData';
 import ie from 'assets/windowsIcons/ie-paper.png';
 import printer from 'assets/windowsIcons/17(32x32).png';
@@ -13,7 +13,7 @@ import back from 'assets/windowsIcons/back.png';
 import earth from 'assets/windowsIcons/earth.png';
 import edit from 'assets/windowsIcons/edit.png';
 import forward from 'assets/windowsIcons/forward.png';
-import history from 'assets/windowsIcons/history.png';
+import historyIcon from 'assets/windowsIcons/history.png';
 import home from 'assets/windowsIcons/home.png';
 import mail from 'assets/windowsIcons/mail.png';
 import msn from 'assets/windowsIcons/msn.png';
@@ -22,37 +22,192 @@ import stop from 'assets/windowsIcons/stop.png';
 import windows from 'assets/windowsIcons/windows.png';
 import dropdown from 'assets/windowsIcons/dropdown.png';
 
-function InternetExplorer({ onClose }) {
-  const [state, setState] = useState({
-    route: 'main',
-    query: '',
-  });
-  function onSearch(str) {
-    if (str.length) {
-      setState({
-        route: 'search',
-        query: str,
-      });
-    }
+const PROFILES = {
+  luka: {
+    key: 'luka',
+    file: 'myspace.html',
+    url: 'http://www.myspace.com/lukamodric',
+    title: 'MySpace - lukamodric',
+  },
+  sergio: {
+    key: 'sergio',
+    file: 'sergio.html',
+    url: 'http://www.myspace.com/ramos444',
+    title: 'MySpace - ramos444',
+  },
+};
+
+const LUKA_AVATAR = 'https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg';
+
+function resolveProfileKey(input) {
+  const val = (input || '').trim().toLowerCase();
+  if (
+    val.includes('sergio') ||
+    val.includes('ramos444') ||
+    val.includes('sergio.html')
+  ) {
+    return 'sergio';
   }
-  function goMain() {
-    setState({
-      route: 'main',
-      query: '',
+  if (
+    val.includes('luka') ||
+    val.includes('lukamodric') ||
+    val.includes('myspace.html') ||
+    val === 'home'
+  ) {
+    return 'luka';
+  }
+  return null;
+}
+
+function InternetExplorer({ onClose }) {
+  const iframeRef = useRef(null);
+
+  const [nav, setNav] = useState({
+    history: ['luka'],
+    index: 0,
+    reloadToken: 0,
+  });
+  const currentKey = nav.history[nav.index] || 'luka';
+  const currentProfile = PROFILES[currentKey] || PROFILES.luka;
+
+  const [addressInput, setAddressInput] = useState(currentProfile.url);
+  const [statusText, setStatusText] = useState('Done');
+  const [showComments, setShowComments] = useState(true);
+  const [commentText, setCommentText] = useState('');
+
+  const [commentsByProfile, setCommentsByProfile] = useState(() => {
+    try {
+      const saved = localStorage.getItem('lkms_ie_comments_v1');
+      if (saved) return JSON.parse(saved);
+    } catch (_) {}
+    return { luka: [], sergio: [] };
+  });
+
+  useEffect(() => {
+    setAddressInput(currentProfile.url);
+  }, [currentProfile.url]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(
+        'lkms_ie_comments_v1',
+        JSON.stringify(commentsByProfile),
+      );
+    } catch (_) {}
+  }, [commentsByProfile]);
+
+  function navigateTo(profileKey) {
+    const target = PROFILES[profileKey] ? profileKey : 'luka';
+    setStatusText(`Opening ${PROFILES[target].url}...`);
+    setNav(prev => {
+      const current = prev.history[prev.index];
+      if (current === target) {
+        return { ...prev, reloadToken: prev.reloadToken + 1 };
+      }
+      const nextHistory = prev.history.slice(0, prev.index + 1);
+      nextHistory.push(target);
+      return {
+        history: nextHistory,
+        index: nextHistory.length - 1,
+        reloadToken: prev.reloadToken + 1,
+      };
     });
   }
+
+  useEffect(() => {
+    function handleMessage(event) {
+      const data = event.data;
+      if (!data || typeof data !== 'object') return;
+      if (data.type === 'OPEN_PROFILE' && data.profile) {
+        const key = resolveProfileKey(data.profile);
+        if (key) navigateTo(key);
+      }
+    }
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, []);
+
+  const canGoBack = nav.index > 0;
+  const canGoForward = nav.index < nav.history.length - 1;
+
+  function goBack() {
+    if (!canGoBack) return;
+    setNav(prev => ({ ...prev, index: prev.index - 1 }));
+  }
+
+  function goForward() {
+    if (!canGoForward) return;
+    setNav(prev => ({ ...prev, index: prev.index + 1 }));
+  }
+
+  function goHome() {
+    navigateTo('luka');
+  }
+
+  function onRefresh() {
+    setStatusText('Refreshing...');
+    setNav(prev => ({ ...prev, reloadToken: prev.reloadToken + 1 }));
+  }
+
+  function onSubmitAddress(e) {
+    if (e) e.preventDefault();
+    const matched = resolveProfileKey(addressInput);
+    if (matched) {
+      navigateTo(matched);
+    } else {
+      setAddressInput(currentProfile.url);
+      setStatusText('Profile not found in archive');
+    }
+  }
+
   function onClickOptionItem(item) {
     switch (item) {
       case 'Close':
         onClose();
         break;
       case 'Home Page':
+        goHome();
+        break;
       case 'Back':
-        goMain();
+        goBack();
         break;
       default:
     }
   }
+
+  function handleAddComment(e) {
+    e.preventDefault();
+    const trimmed = commentText.trim();
+    if (!trimmed) return;
+    const entry = {
+      id: Date.now(),
+      author: 'lukamodric',
+      avatar: LUKA_AVATAR,
+      text: trimmed,
+      date: new Date().toLocaleString([], {
+        month: 'short',
+        day: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      }),
+    };
+    setCommentsByProfile(prev => ({
+      ...prev,
+      [currentKey]: [entry, ...(prev[currentKey] || [])],
+    }));
+    setCommentText('');
+  }
+
+  function handleClearComments() {
+    setCommentsByProfile(prev => ({
+      ...prev,
+      [currentKey]: [],
+    }));
+  }
+
+  const activeComments = commentsByProfile[currentKey] || [];
+  const iframeSrc = `${process.env.PUBLIC_URL}/${currentProfile.file}?v=${nav.reloadToken}`;
+
   return (
     <Div>
       <section className="ie__toolbar">
@@ -67,51 +222,69 @@ function InternetExplorer({ onClose }) {
       </section>
       <section className="ie__function_bar">
         <div
-          onClick={goMain}
-          className={`ie__function_bar__button${
-            state.route === 'main' ? '--disable' : ''
-          }`}
+          onClick={goBack}
+          className={`ie__function_bar__button${canGoBack ? '' : '--disable'}`}
         >
           <img className="ie__function_bar__icon" src={back} alt="" />
           <span className="ie__function_bar__text">Back</span>
           <div className="ie__function_bar__arrow" />
         </div>
-        <div className="ie__function_bar__button--disable">
+        <div
+          onClick={goForward}
+          className={`ie__function_bar__button${
+            canGoForward ? '' : '--disable'
+          }`}
+        >
           <img className="ie__function_bar__icon" src={forward} alt="" />
           <div className="ie__function_bar__arrow" />
         </div>
-        <div className="ie__function_bar__button">
+        <div
+          className="ie__function_bar__button"
+          onClick={() => setStatusText('Stopped')}
+        >
           <img className="ie__function_bar__icon--margin-1" src={stop} alt="" />
         </div>
-        <div className="ie__function_bar__button">
+        <div className="ie__function_bar__button" onClick={onRefresh}>
           <img
             className="ie__function_bar__icon--margin-1"
             src={refresh}
             alt=""
           />
         </div>
-        <div className="ie__function_bar__button" onClick={goMain}>
+        <div className="ie__function_bar__button" onClick={goHome}>
           <img className="ie__function_bar__icon--margin-1" src={home} alt="" />
         </div>
         <div className="ie__function_bar__separate" />
-        <div className="ie__function_bar__button">
+        <div
+          className="ie__function_bar__button"
+          onClick={() => navigateTo('luka')}
+          title="Luka's MySpace"
+        >
           <img
-            className="ie__function_bar__icon--normalize "
+            className="ie__function_bar__icon--normalize"
             src={search}
             alt=""
           />
-          <span className="ie__function_bar__text">Search</span>
+          <span className="ie__function_bar__text">lukamodric</span>
         </div>
-        <div className="ie__function_bar__button">
+        <div
+          className="ie__function_bar__button"
+          onClick={() => navigateTo('sergio')}
+          title="Sergio's MySpace"
+        >
           <img
             className="ie__function_bar__icon--normalize"
             src={favorite}
             alt=""
           />
-          <span className="ie__function_bar__text">Favorites</span>
+          <span className="ie__function_bar__text">ramos444</span>
         </div>
-        <div className="ie__function_bar__button">
-          <img className="ie__function_bar__icon" src={history} alt="" />
+        <div
+          className="ie__function_bar__button"
+          onClick={() => setShowComments(prev => !prev)}
+          title="Toggle Comments Drawer"
+        >
+          <img className="ie__function_bar__icon" src={historyIcon} alt="" />
         </div>
         <div className="ie__function_bar__separate" />
         <div className="ie__function_bar__button">
@@ -132,46 +305,125 @@ function InternetExplorer({ onClose }) {
           <img className="ie__function_bar__icon--margin12" src={msn} alt="" />
         </div>
       </section>
-      <section className="ie__address_bar">
+      <form className="ie__address_bar" onSubmit={onSubmitAddress}>
         <div className="ie__address_bar__title">Address</div>
         <div className="ie__address_bar__content">
           <img src={ie} alt="ie" className="ie__address_bar__content__img" />
-                    <div className="ie__address_bar__content__text">
-            http://www.myspace.com/lukamodric
-          </div>
+          <input
+            type="text"
+            className="ie__address_bar__input"
+            value={addressInput}
+            onChange={e => setAddressInput(e.target.value)}
+            aria-label="Address"
+          />
           <img
             src={dropdown}
             alt="dropdown"
             className="ie__address_bar__content__img"
+            onClick={() =>
+              navigateTo(currentKey === 'luka' ? 'sergio' : 'luka')
+            }
+            style={{ cursor: 'pointer' }}
           />
         </div>
-        <div className="ie__address_bar__go">
+        <button type="submit" className="ie__address_bar__go">
           <img className="ie__address_bar__go__img" src={go} alt="go" />
           <span className="ie__address_bar__go__text">Go</span>
-        </div>
+        </button>
         <div className="ie__address_bar__separate" />
-        <div className="ie__address_bar__links">
-          <span className="ie__address_bar__links__text">Links</span>
+        <div
+          className="ie__address_bar__links"
+          onClick={() => navigateTo(currentKey === 'luka' ? 'sergio' : 'luka')}
+          style={{ cursor: 'pointer' }}
+        >
+          <span className="ie__address_bar__links__text">
+            {currentKey === 'luka' ? 'ramos444' : 'lukamodric'}
+          </span>
           <img
             className="ie__address_bar__links__img"
             src={links}
             alt="links"
           />
         </div>
-      </section>
-            <div className="ie__content">
+      </form>
+      <div className="ie__content">
         <div className="ie__content__inner">
           <iframe
-            src={`${process.env.PUBLIC_URL}/myspace.html`}
-            title="MySpace"
+            ref={iframeRef}
+            src={iframeSrc}
+            title={currentProfile.title}
+            onLoad={() => setStatusText('Done')}
             style={{ width: '100%', height: '100%', border: 'none' }}
           />
         </div>
+        {showComments && (
+          <aside className="ie__comments_drawer">
+            <div className="ie__comments_drawer__header">
+              <span>
+                Comments on <strong>{currentKey === 'luka' ? 'lukamodric' : 'ramos444'}</strong> (posting as <strong>lukamodric</strong>)
+              </span>
+              <div>
+                {activeComments.length > 0 && (
+                  <button
+                    type="button"
+                    className="ie__comments_drawer__mini"
+                    onClick={handleClearComments}
+                  >
+                    Clear
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="ie__comments_drawer__mini"
+                  onClick={() => setShowComments(false)}
+                >
+                  Hide
+                </button>
+              </div>
+            </div>
+            <form className="ie__comments_drawer__form" onSubmit={handleAddComment}>
+              <img
+                src={LUKA_AVATAR}
+                alt="lukamodric"
+                className="ie__comments_drawer__avatar"
+              />
+              <input
+                type="text"
+                value={commentText}
+                onChange={e => setCommentText(e.target.value)}
+                placeholder={
+                  currentKey === 'sergio'
+                    ? 'Leave a comment on Sergio’s page as lukamodric...'
+                    : 'Leave a note on your own page...'
+                }
+                className="ie__comments_drawer__input"
+              />
+              <button type="submit" className="ie__comments_drawer__btn">
+                Post Comment
+              </button>
+            </form>
+            {activeComments.length > 0 && (
+              <ul className="ie__comments_drawer__list">
+                {activeComments.map(c => (
+                  <li key={c.id} className="ie__comments_drawer__item">
+                    <img src={c.avatar} alt={c.author} />
+                    <div>
+                      <div className="ie__comments_drawer__meta">
+                        <strong>{c.author}</strong> · <span>{c.date}</span>
+                      </div>
+                      <div className="ie__comments_drawer__body">{c.text}</div>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </aside>
+        )}
       </div>
       <footer className="ie__footer">
         <div className="ie__footer__status">
           <img className="ie__footer__status__img" src={ie} alt="" />
-          <span className="ie__footer__status__text">Done</span>
+          <span className="ie__footer__status__text">{statusText}</span>
         </div>
         <div className="ie__footer__block" />
         <div className="ie__footer__block" />
@@ -224,6 +476,7 @@ const Div = styled.div`
     font-size: 11px;
     padding: 1px 3px 0;
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    flex-shrink: 0;
   }
   .ie__function_bar__button {
     display: flex;
@@ -231,6 +484,7 @@ const Div = styled.div`
     align-items: center;
     border: 1px solid rgba(0, 0, 0, 0);
     border-radius: 3px;
+    cursor: pointer;
     &:hover {
       border: 1px solid rgba(0, 0, 0, 0.1);
       box-shadow: inset 0 -1px 1px rgba(0, 0, 0, 0.1);
@@ -315,6 +569,7 @@ const Div = styled.div`
     align-items: center;
     padding: 0 2px 2px;
     box-shadow: inset 0 -2px 3px -1px #2d2d2d;
+    flex-shrink: 0;
   }
   .ie__address_bar__title {
     line-height: 100%;
@@ -332,6 +587,7 @@ const Div = styled.div`
     &__img {
       width: 14px;
       height: 14px;
+      margin-left: 2px;
     }
     &__img:last-child {
       width: 15px;
@@ -342,20 +598,26 @@ const Div = styled.div`
     &__img:last-child:hover {
       filter: brightness(1.1);
     }
-    &__text {
-      position: absolute;
-      white-space: nowrap;
-      left: 16px;
-      right: 17px;
-      overflow: hidden;
-    }
+  }
+  .ie__address_bar__input {
+    border: none;
+    outline: none;
+    font-size: 11px;
+    font-family: inherit;
+    flex: 1;
+    height: 100%;
+    padding: 0 20px 0 4px;
+    background: transparent;
   }
   .ie__address_bar__go {
     display: flex;
     align-items: center;
-    padding: 0 18px 0 5px;
+    padding: 0 12px 0 5px;
     height: 100%;
-    position: relative;
+    background: transparent;
+    border: none;
+    font-size: 11px;
+    cursor: pointer;
     &__img {
       height: 95%;
       border: 1px solid rgba(255, 255, 255, 0.2);
@@ -376,7 +638,8 @@ const Div = styled.div`
       width: 8px;
     }
     &__text {
-      color: rgba(0, 0, 0, 0.5);
+      color: #00136b;
+      text-decoration: underline;
     }
   }
   .ie__address_bar__separate {
@@ -387,18 +650,98 @@ const Div = styled.div`
   }
   .ie__content {
     flex: 1;
-    overflow: auto;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
     padding-left: 1px;
     border-left: 1px solid #6f6f6f;
     background-color: #f1f1f1;
     position: relative;
   }
   .ie__content__inner {
-    position: relative;
-    min-height: 800px;
-    min-width: 800px;
+    flex: 1;
+    min-height: 0;
     width: 100%;
-    height: 100%;
+  }
+  .ie__comments_drawer {
+    flex-shrink: 0;
+    background: #f5f5f5;
+    border-top: 2px solid #3a6ea5;
+    padding: 6px 10px;
+    font-size: 11px;
+    max-height: 185px;
+    overflow-y: auto;
+  }
+  .ie__comments_drawer__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+    color: #003399;
+    gap: 8px;
+  }
+  .ie__comments_drawer__mini {
+    font-size: 10px;
+    padding: 1px 6px;
+    margin-left: 4px;
+    cursor: pointer;
+  }
+  .ie__comments_drawer__form {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .ie__comments_drawer__avatar {
+    width: 24px;
+    height: 24px;
+    object-fit: cover;
+    border: 1px solid #666;
+    flex-shrink: 0;
+  }
+  .ie__comments_drawer__input {
+    flex: 1;
+    height: 22px;
+    font-size: 11px;
+    padding: 0 6px;
+    border: 1px solid #7f9db9;
+    background: #fff;
+  }
+  .ie__comments_drawer__btn {
+    height: 22px;
+    font-size: 11px;
+    padding: 0 8px;
+    cursor: pointer;
+    background: #ece9d8;
+    border: 1px solid #7f9db9;
+  }
+  .ie__comments_drawer__list {
+    list-style: none;
+    margin: 6px 0 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ie__comments_drawer__item {
+    display: flex;
+    gap: 6px;
+    background: #fff;
+    border: 1px solid #d4d0c8;
+    padding: 4px 6px;
+    img {
+      width: 24px;
+      height: 24px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+  }
+  .ie__comments_drawer__meta {
+    font-size: 10px;
+    color: #555;
+  }
+  .ie__comments_drawer__body {
+    color: #111;
+    word-break: break-word;
   }
   .ie__footer {
     height: 20px;
@@ -408,6 +751,7 @@ const Div = styled.div`
     display: flex;
     align-items: center;
     padding-top: 2px;
+    flex-shrink: 0;
   }
   .ie__footer__status {
     flex: 1;
