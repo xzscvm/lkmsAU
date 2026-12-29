@@ -39,7 +39,6 @@ const TOP_8_CONTACTS = [
 const DEFAULT_THREADS = {
   ramos444: [
     { from: 'ramos444', time: '01:14', text: 'responde ya pesao, q te veo en el myspace' },
-    { from: 'modric10_', time: '01:15', text: 'ejj estaba mirando las fotos, calmate' },
   ],
   carliii_: [
     { from: 'carliii_', time: 'ayer', text: 'Nedostaješ mi, Luka' },
@@ -56,31 +55,47 @@ const DEFAULT_THREADS = {
   ],
 };
 
-const SCRIPTED_SEQUENCES = {
+// Cada turno de Luka en la cajita se empareja con la respuesta de Sergio al enviar
+const LUKA_TURNS = {
   ramos444: [
-    { from: 'ramos444', time: '01:16', text: 'ya bueno, pero no te duermas que luego no contestas' },
-    { from: 'modric10_', time: '01:17', text: "I'm awake, relax... who else's photos would I even be looking at?" },
-    { from: 'sistema', time: '01:18', text: '— ramos444 te ha enviado un zumbido —', isNudge: true },
-    { from: 'ramos444', time: '01:18', text: 'no sé, tú sabrás, q te veo muy entretenío' },
-    { from: 'modric10_', time: '01:19', text: 'stop being dramatic, come here and send a nudge if you miss me that much' },
-    { from: 'ramos444', time: '01:20', text: 'no me digas dos veces lo del zumbido eh' },
+    {
+      luka: 'ejj estaba mirando las fotos, calmate',
+      sergio: 'ya bueno, pero no te duermas que luego no contestas',
+    },
+    {
+      luka: "I'm awake, relax... who else's photos would I even be looking at?",
+      sergio: '— ramos444 te ha enviado un zumbido —',
+      sergioIsNudge: true,
+      sergioFollowup: 'no sé, tú sabrás, q te veo muy entretenío',
+    },
+    {
+      luka: 'stop being dramatic, come here and send a nudge if you miss me that much',
+      sergio: 'no me digas dos veces lo del zumbido eh',
+    },
+    {
+      luka: 'jaja calm down, going to bed soon',
+      sergio: 'estoy en camas, no me tardes',
+    },
   ],
   carliii_: [
-    { from: 'modric10_', time: '01:18', text: 'miss you too man, still feels weird not having you around' },
+    {
+      luka: 'miss you too man, still feels weird not having you around',
+      sergio: null,
+    },
   ],
   edusilva: [
-    { from: 'modric10_', time: '01:19', text: 'yeah still got it in my bag' },
+    {
+      luka: 'yeah still got it in my bag',
+      sergio: null,
+    },
   ],
   mandzkc: [
-    { from: 'modric10_', time: '01:20', text: "tell the boys I miss them too, we'll catch up soon" },
+    {
+      luka: "tell the boys I miss them too, we'll catch up soon",
+      sergio: null,
+    },
   ],
 };
-
-const SERGIO_REPLIES = [
-  'jaja vale, luego te escribo',
-  'mira q te mando zumbido otra vez eh',
-  'estoy en camas, no me tardes',
-];
 
 function getStatusIcon(status) {
   if (status === 'Online') return ICONS.online;
@@ -129,16 +144,16 @@ export default function MsnMessenger() {
   const [selectedId, setSelectedId] = useState('ramos444');
   const [threads, setThreads] = useState(loadThreads);
   const [draft, setDraft] = useState('');
+  const [turnIndexByContact, setTurnIndexByContact] = useState({});
   const [fontSize, setFontSize] = useState(11);
   const [nudge, setNudge] = useState(false);
   const [notice, setNotice] = useState('');
+  const [sergioTyping, setSergioTyping] = useState(false);
 
-  const [typingLive, setTypingLive] = useState(null);
-  const [sergioReplyTyping, setSergioReplyTyping] = useState(false);
-
-  const runningSeqRef = useRef({});
-  const sergioTimerRef = useRef(null);
+  const typingTimerRef = useRef(null);
+  const replyTimerRef = useRef(null);
   const nudgeTimerRef = useRef(null);
+  const userEditedRef = useRef(false);
 
   useEffect(() => {
     try {
@@ -148,7 +163,8 @@ export default function MsnMessenger() {
 
   useEffect(() => {
     return () => {
-      if (sergioTimerRef.current) clearTimeout(sergioTimerRef.current);
+      if (typingTimerRef.current) clearInterval(typingTimerRef.current);
+      if (replyTimerRef.current) clearTimeout(replyTimerRef.current);
       if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
     };
   }, []);
@@ -160,103 +176,50 @@ export default function MsnMessenger() {
     nudgeTimerRef.current = setTimeout(() => setNudge(false), 450);
   }
 
+  // Teclea letra por letra en la cajita el turno actual de Luka para el contacto activo
   useEffect(() => {
-    if (!signedIn) return;
-    const seq = SCRIPTED_SEQUENCES[selectedId];
-    if (!seq || seq.length === 0) return;
-    if (runningSeqRef.current[selectedId]) return;
+    if (!signedIn || sergioTyping) return;
+    const turns = LUKA_TURNS[selectedId] || [];
+    const idx = turnIndexByContact[selectedId] || 0;
+    const turn = turns[idx];
 
-    const currentThread = threads[selectedId] || [];
-    const remaining = seq.filter(
-      (item) => !currentThread.some((m) => m.from === item.from && m.text === item.text)
-    );
-
-    if (remaining.length === 0) {
-      runningSeqRef.current[selectedId] = true;
-      return;
+    if (typingTimerRef.current) {
+      clearInterval(typingTimerRef.current);
+      typingTimerRef.current = null;
     }
 
-    runningSeqRef.current[selectedId] = true;
-    let cancelled = false;
+    if (!turn || !turn.luka) return;
+    userEditedRef.current = false;
 
-    const sleep = (ms) => new Promise((res) => setTimeout(res, ms));
+    const fullText = turn.luka;
+    let i = 0;
+    setDraft('');
 
-    (async () => {
-      for (const step of remaining) {
-        if (cancelled) break;
-
-        if (step.from === 'modric10_') {
-          for (let i = 1; i <= step.text.length; i += 1) {
-            if (cancelled) break;
-            setTypingLive({
-              contactId: selectedId,
-              from: step.from,
-              time: step.time,
-              text: step.text.slice(0, i),
-            });
-            await sleep(38);
-          }
-          if (cancelled) break;
-          await sleep(220);
-          setTypingLive(null);
-          setThreads((prev) => {
-            const list = prev[selectedId] || [];
-            if (list.some((m) => m.from === step.from && m.text === step.text)) {
-              return prev;
-            }
-            return {
-              ...prev,
-              [selectedId]: [...list, { from: step.from, time: step.time, text: step.text }],
-            };
-          });
-        } else if (step.from === 'sistema') {
-          if (step.isNudge) shakeAndBeep();
-          setThreads((prev) => {
-            const list = prev[selectedId] || [];
-            if (list.some((m) => m.from === step.from && m.text === step.text)) {
-              return prev;
-            }
-            return {
-              ...prev,
-              [selectedId]: [...list, { from: step.from, time: step.time, text: step.text }],
-            };
-          });
-        } else {
-          setTypingLive({
-            contactId: selectedId,
-            from: step.from,
-            time: step.time,
-            text: '',
-          });
-          await sleep(1100);
-          if (cancelled) break;
-          setTypingLive(null);
-          setThreads((prev) => {
-            const list = prev[selectedId] || [];
-            if (list.some((m) => m.from === step.from && m.text === step.text)) {
-              return prev;
-            }
-            return {
-              ...prev,
-              [selectedId]: [...list, { from: step.from, time: step.time, text: step.text }],
-            };
-          });
-        }
-
-        await sleep(350);
+    typingTimerRef.current = setInterval(() => {
+      if (userEditedRef.current) {
+        clearInterval(typingTimerRef.current);
+        typingTimerRef.current = null;
+        return;
       }
-    })();
+      i += 1;
+      setDraft(fullText.slice(0, i));
+      if (i >= fullText.length) {
+        clearInterval(typingTimerRef.current);
+        typingTimerRef.current = null;
+      }
+    }, 34);
 
     return () => {
-      cancelled = true;
-      setTypingLive((curr) => (curr?.contactId === selectedId ? null : curr));
+      if (typingTimerRef.current) {
+        clearInterval(typingTimerRef.current);
+        typingTimerRef.current = null;
+      }
     };
-  }, [selectedId, signedIn]);
+  }, [selectedId, turnIndexByContact, signedIn, sergioTyping]);
 
   const activeContact =
     TOP_8_CONTACTS.find((c) => c.id === selectedId) || TOP_8_CONTACTS[0];
   const messages = threads[activeContact.id] || [];
-  const showLiveForActive = typingLive?.contactId === activeContact.id ? typingLive : null;
 
   function formatTime() {
     const d = new Date();
@@ -277,34 +240,71 @@ export default function MsnMessenger() {
   function sendMessage(e) {
     e.preventDefault();
     const text = draft.trim();
-    if (!text) return;
+    if (!text || sergioTyping) return;
+
+    if (typingTimerRef.current) {
+      clearInterval(typingTimerRef.current);
+      typingTimerRef.current = null;
+    }
 
     const now = formatTime();
     const targetId = activeContact.id;
-    const nextUserMsg = { from: 'modric10_', time: now, text };
+    const turns = LUKA_TURNS[targetId] || [];
+    const currentIdx = turnIndexByContact[targetId] || 0;
+    const currentTurn = turns[currentIdx];
 
-    setThreads((prev) => {
-      const current = prev[targetId] || [];
-      return { ...prev, [targetId]: [...current, nextUserMsg] };
-    });
+    setThreads((prev) => ({
+      ...prev,
+      [targetId]: [...(prev[targetId] || []), { from: 'modric10_', time: now, text }],
+    }));
     setDraft('');
 
     if (targetId === 'ramos444') {
-      setSergioReplyTyping(true);
-      if (sergioTimerRef.current) clearTimeout(sergioTimerRef.current);
+      setSergioTyping(true);
+      if (replyTimerRef.current) clearTimeout(replyTimerRef.current);
 
-      sergioTimerRef.current = setTimeout(() => {
+      replyTimerRef.current = setTimeout(() => {
         const replyNow = formatTime();
-        setThreads((prev) => {
-          const current = prev.ramos444 || [];
-          const replyText = SERGIO_REPLIES[current.length % SERGIO_REPLIES.length];
-          return {
-            ...prev,
-            ramos444: [...current, { from: 'ramos444', time: replyNow, text: replyText }],
-          };
-        });
-        setSergioReplyTyping(false);
-      }, 1150);
+        const additions = [];
+
+        if (currentTurn?.sergio) {
+          if (currentTurn.sergioIsNudge) shakeAndBeep();
+          additions.push({
+            from: currentTurn.sergioIsNudge ? 'sistema' : 'ramos444',
+            time: replyNow,
+            text: currentTurn.sergio,
+          });
+          if (currentTurn.sergioFollowup) {
+            additions.push({
+              from: 'ramos444',
+              time: replyNow,
+              text: currentTurn.sergioFollowup,
+            });
+          }
+        } else {
+          additions.push({
+            from: 'ramos444',
+            time: replyNow,
+            text: 'jaja vale, luego te escribo',
+          });
+        }
+
+        setThreads((prev) => ({
+          ...prev,
+          ramos444: [...(prev.ramos444 || []), ...additions],
+        }));
+
+        setTurnIndexByContact((prev) => ({
+          ...prev,
+          ramos444: currentIdx + 1,
+        }));
+        setSergioTyping(false);
+      }, 1250);
+    } else if (currentTurn) {
+      setTurnIndexByContact((prev) => ({
+        ...prev,
+        [targetId]: currentIdx + 1,
+      }));
     }
   }
 
@@ -315,6 +315,8 @@ export default function MsnMessenger() {
 
   function clearHistory() {
     setThreads((prev) => ({ ...prev, [activeContact.id]: [] }));
+    setTurnIndexByContact((prev) => ({ ...prev, [activeContact.id]: 0 }));
+    setDraft('');
     setNotice(`Historial de ${activeContact.name} limpiado.`);
   }
 
@@ -581,17 +583,7 @@ export default function MsnMessenger() {
                 </div>
               ))}
 
-              {showLiveForActive && (
-                <div style={{ marginBottom: 5, color: '#374151' }}>
-                  <span style={{ color: '#666', fontSize: 10 }}>[{showLiveForActive.time}] </span>
-                  <strong>{showLiveForActive.from}:</strong> {showLiveForActive.text}
-                  <span style={{ fontStyle: 'italic', fontSize: 10, marginLeft: 4 }}>
-                    ({showLiveForActive.from} is typing...)
-                  </span>
-                </div>
-              )}
-
-              {activeContact.id === 'ramos444' && sergioReplyTyping && (
+              {activeContact.id === 'ramos444' && sergioTyping && (
                 <div style={{ color: '#4b5563', fontStyle: 'italic', fontSize: 10 }}>
                   ramos444 is typing...
                 </div>
@@ -602,10 +594,10 @@ export default function MsnMessenger() {
               <button type="button" onClick={() => setFontSize((s) => (s === 11 ? 13 : 11))} style={toolBtnStyle} title="Font">
                 <img src={ICONS.letter} alt="Font" style={icon14} />
               </button>
-              <button type="button" onClick={() => setDraft((d) => `${d} :)`)} style={toolBtnStyle} title="Emoticon">
+              <button type="button" onClick={() => { userEditedRef.current = true; setDraft((d) => `${d} :)`); }} style={toolBtnStyle} title="Emoticon">
                 <img src={ICONS.happy} alt="Happy" style={icon14} />
               </button>
-              <button type="button" onClick={() => setDraft((d) => `${d} ;)`)} style={toolBtnStyle} title="Wink">
+              <button type="button" onClick={() => { userEditedRef.current = true; setDraft((d) => `${d} ;)`); }} style={toolBtnStyle} title="Wink">
                 <img src={ICONS.wink} alt="Wink" style={icon14} />
               </button>
               <button type="button" onClick={triggerNudge} style={toolBtnStyle} title="Zumbido">
@@ -626,7 +618,10 @@ export default function MsnMessenger() {
               <textarea
                 rows={2}
                 value={draft}
-                onChange={(e) => setDraft(e.target.value)}
+                onChange={(e) => {
+                  userEditedRef.current = true;
+                  setDraft(e.target.value);
+                }}
                 onKeyDown={(e) => {
                   if (e.key === 'Enter' && !e.shiftKey) {
                     sendMessage(e);
@@ -644,6 +639,7 @@ export default function MsnMessenger() {
               />
               <button
                 type="submit"
+                disabled={sergioTyping}
                 style={{
                   width: 68,
                   display: 'flex',
@@ -652,7 +648,7 @@ export default function MsnMessenger() {
                   justifyContent: 'center',
                   gap: 2,
                   fontSize: 10,
-                  cursor: 'pointer',
+                  cursor: sergioTyping ? 'default' : 'pointer',
                 }}
               >
                 <img src={ICONS.send} alt="Send" style={{ width: 16, height: 16 }} />
