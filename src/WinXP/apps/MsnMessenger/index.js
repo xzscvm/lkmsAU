@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-const STORAGE_KEY = 'lkms_msn_v1';
+const STORAGE_KEY = 'lkms_msn_v2';
 
 const ICONS = {
   app: 'https://i.postimg.cc/SKSWzKF7/xp-messenger-16.png',
@@ -55,7 +55,6 @@ const DEFAULT_THREADS = {
   ],
 };
 
-// Cada turno de Luka en la cajita se empareja con la respuesta de Sergio al enviar
 const LUKA_TURNS = {
   ramos444: [
     {
@@ -73,8 +72,17 @@ const LUKA_TURNS = {
       sergio: 'no me digas dos veces lo del zumbido eh',
     },
     {
-      luka: 'jaja calm down, going to bed soon',
-      sergio: 'estoy en camas, no me tardes',
+      luka: 'going to bed soon',
+      sergio: ';)',
+    },
+    {
+      luka: '?',
+      lukaFollowup: 'chau',
+      sergio: 'noooooooooo',
+    },
+    {
+      luka: 'vale, luego te escribo',
+      sergio: null,
     },
   ],
   carliii_: [
@@ -83,9 +91,21 @@ const LUKA_TURNS = {
       sergio: null,
     },
   ],
+  djdiora: [
+    {
+      luka: 'hey, you around?',
+      sergio: null,
+    },
+  ],
   edusilva: [
     {
       luka: 'yeah still got it in my bag',
+      sergio: null,
+    },
+  ],
+  nandot: [
+    {
+      luka: 'haha appreciate it man, talk soon',
       sergio: null,
     },
   ],
@@ -96,6 +116,8 @@ const LUKA_TURNS = {
     },
   ],
 };
+
+const SERGIO_END_LINE = "eh, weren't you leaving?";
 
 function getStatusIcon(status) {
   if (status === 'Online') return ICONS.online;
@@ -176,7 +198,6 @@ export default function MsnMessenger() {
     nudgeTimerRef.current = setTimeout(() => setNudge(false), 450);
   }
 
-  // Teclea letra por letra en la cajita el turno actual de Luka para el contacto activo
   useEffect(() => {
     if (!signedIn || sergioTyping) return;
     const turns = LUKA_TURNS[selectedId] || [];
@@ -188,9 +209,12 @@ export default function MsnMessenger() {
       typingTimerRef.current = null;
     }
 
-    if (!turn || !turn.luka) return;
-    userEditedRef.current = false;
+    if (!turn || !turn.luka) {
+      setDraft('');
+      return;
+    }
 
+    userEditedRef.current = false;
     const fullText = turn.luka;
     let i = 0;
     setDraft('');
@@ -267,13 +291,22 @@ export default function MsnMessenger() {
         const replyNow = formatTime();
         const additions = [];
 
-        if (currentTurn?.sergio) {
-          if (currentTurn.sergioIsNudge) shakeAndBeep();
-          additions.push({
-            from: currentTurn.sergioIsNudge ? 'sistema' : 'ramos444',
-            time: replyNow,
-            text: currentTurn.sergio,
-          });
+        if (currentTurn) {
+          if (currentTurn.lukaFollowup) {
+            additions.push({
+              from: 'modric10_',
+              time: replyNow,
+              text: currentTurn.lukaFollowup,
+            });
+          }
+          if (currentTurn.sergio) {
+            if (currentTurn.sergioIsNudge) shakeAndBeep();
+            additions.push({
+              from: currentTurn.sergioIsNudge ? 'sistema' : 'ramos444',
+              time: replyNow,
+              text: currentTurn.sergio,
+            });
+          }
           if (currentTurn.sergioFollowup) {
             additions.push({
               from: 'ramos444',
@@ -285,22 +318,26 @@ export default function MsnMessenger() {
           additions.push({
             from: 'ramos444',
             time: replyNow,
-            text: 'jaja vale, luego te escribo',
+            text: SERGIO_END_LINE,
           });
         }
 
-        setThreads((prev) => ({
-          ...prev,
-          ramos444: [...(prev.ramos444 || []), ...additions],
-        }));
+        if (additions.length > 0) {
+          setThreads((prev) => ({
+            ...prev,
+            ramos444: [...(prev.ramos444 || []), ...additions],
+          }));
+        }
 
-        setTurnIndexByContact((prev) => ({
-          ...prev,
-          ramos444: currentIdx + 1,
-        }));
+        if (currentIdx < turns.length) {
+          setTurnIndexByContact((prev) => ({
+            ...prev,
+            ramos444: currentIdx + 1,
+          }));
+        }
         setSergioTyping(false);
       }, 1250);
-    } else if (currentTurn) {
+    } else if (currentTurn && currentIdx < turns.length) {
       setTurnIndexByContact((prev) => ({
         ...prev,
         [targetId]: currentIdx + 1,
