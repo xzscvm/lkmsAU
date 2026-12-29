@@ -1,1 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>MySpace.com - lukamodric - 16 - Male - CAMAS, ES</title>
+  <style>
+    body {
+      background-color: #e5e5e5;
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 11px;
+      margin: 0;
+      padding: 0;
+      color: #000;
+    }
+    a { color: #003399; text-decoration: none; font-weight: bold; }
+    a:hover { text-decoration: underline; color: #cc0000; }
+
+    .ms-header {
+      background-color: #003399;
+      color: #fff;
+      width: 800px;
+      margin: 0 auto;
+      padding: 10px;
+      box-sizing: border-box;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ms-logo { font-size: 22px; font-weight: bold; letter-spacing: -1px; }
+    .ms-logo span { font-size: 11px; font-weight: normal; display: block; }
+    .ms-nav {
+      background-color: #6699cc;
+      width: 800px;
+      margin: 0 auto;
+      padding: 5px 10px;
+      box-sizing: border-box;
+      font-size: 11px;
+      text-align: center;
+    }
+    .ms-nav a { color: #fff; margin: 0 6px; font-weight: normal; }
+
+    .ms-container {
+      width: 800px;
+      margin: 0 auto;
+      background-color: #fff;
+      padding: 15px;
+      box-sizing: border-box;
+      display: flex;
+      gap: 20px;
+      min-height: 100vh;
+    }
+    .ms-left { width: 300px; flex-shrink: 0; }
+    .ms-right { flex: 1; }
+
+    .profile-name { font-size: 18px; font-weight: bold; margin: 0 0 8px 0; }
+    .profile-top { display: flex; gap: 10px; margin-bottom: 12px; }
+    .profile-pic {
+      width: 140px;
+      height: 140px;
+      object-fit: cover;
+      border: 1px solid #000;
+      background: #ddd;
+    }
+    .profile-info p { margin: 3px 0; font-size: 10px; }
+    .online-badge { color: #009900; font-weight: bold; margin-top: 8px; display: block; }
+
+    .blue-box {
+      border: 2px solid #6699cc;
+      margin-bottom: 15px;
+    }
+    .blue-box-header {
+      background-color: #6699cc;
+      color: #fff;
+      font-weight: bold;
+      padding: 4px 6px;
+    }
+    .blue-box-body { padding: 6px; font-size: 10px; }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+    }
+
+    .orange-box { margin-bottom: 15px; }
+    .orange-header {
+      background-color: #ffcc99;
+      color: #ff6600;
+      font-weight: bold;
+      padding: 4px 8px;
+    }
+    .orange-body { padding: 8px; line-height: 1.5; }
+    .extended-network {
+      border: 2px solid #000;
+      text-align: center;
+      padding: 15px;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    .top8-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      text-align: center;
+      margin-top: 8px;
+    }
+    .friend-card img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border: 1px solid #003399;
+      display: block;
+      margin: 4px auto 0;
+      background: #eee;
+    }
+
+    .comment-row {
+      display: flex;
+      margin-bottom: 10px;
+      border: 1px solid #fff;
+    }
+    .comment-user {
+      width: 120px;
+      background-color: #ff9933;
+      padding: 8px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .comment-user img {
+      width: 80px;
+      height: 80px;
+      object-fit: cover;
+      border: 1px solid #000;
+      margin-top: 5px;
+      background: #eee;
+    }
+    .comment-text {
+      flex: 1;
+      background-color: #f9d6b4;
+      padding: 8px 10px;
+    }
+    .comment-date { font-weight: bold; margin-bottom: 6px; font-size: 10px; }
+
+    .url-box {
+      border: 1px solid #6699cc;
+      padding: 5px;
+      font-size: 10px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ms-header">
+    <div class="ms-logo">MySpace.com<span>a place for friends</span></div>
+    <div><input type="text" placeholder="Search MySpace" style="font-size:10px;" /> <button style="font-size:10px;">Search</button></div>
+  </div>
+  <div class="ms-nav">
+    <a href="#">Home</a> | <a href="#">Browse</a> | <a href="#">Search</a> | <a href="#">Invite</a> | <a href="#">Mail</a> | <a href="#">Blog</a> | <a href="#">Music</a>
+  </div>
+
+  <div class="ms-container">
+    <div class="ms-left">
+      <h1 class="profile-name">lukamodric</h1>
+      <div class="profile-top">
+        <!-- Reemplaza con el link de tu foto de Luka -->
+        <img class="profile-pic" src="https://via.placeholder.com/140?text=modric10_" alt="lukamodric" />
+        <div class="profile-info">
+          <p>Luka Modrić<br />9/9/85</p>
+          <p>Male<br />Camas<br />SPAIN</p>
+          <span class="online-badge">● Online Now!</span>
+          <p style="margin-top:8px;">Last Login:<br />1/15/2002</p>
+        </div>
+      </div>
+
+      <div class="blue-box">
+        <div class="blue-box-header">Contacting lukamodric</div>
+        <div class="blue-box-body contact-grid">
+          <a href="#">Send Message</a>
+          <a href="#">Forward to Friend</a>
+          <a href="#">Add to Friends</a>
+          <a href="#">Add to Favorites</a>
+          <a href="#">Instant Message</a>
+          <a href="#">Block User</a>
+        </div>
+      </div>
+
+      <div class="url-box">
+        <b>MySpace URL:</b><br />
+        http://www.myspace.com/modric10_
+      </div>
+
+      <div class="blue-box">
+        <div class="blue-box-header">lukamodric's Interests</div>
+        <div class="blue-box-body">
+          <p><b>General:</b> Football and Skateboarding</p>
+          <p><b>Music:</b> Colonia, Karma, Daft Punk, and Basement Jaxx</p>
+          <p><b>Movies:</b> Kill Bill, Fine Dead Girls, and Fast and Furious</p>
+          <p><b>Books:</b> Dune</p>
+          <p><b>Heroes:</b> Zvonimir Boban, Ronaldo and Zidane</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="ms-right">
+      <div class="extended-network">lukamodric is in your extended network</div>
+
+      <div class="orange-box">
+        <div class="orange-header">lukamodric's Blurbs</div>
+        <div class="orange-body">
+          <p><b style="color:#ff6600;">About me:</b><br />
+          ej i'm luka im a transfer student from zadar to camas :p i go to IES camas and play football<br />
+          i speak hrvatski, english, and bad spanish<br />
+          pozz</p>
+          <p><b style="color:#ff6600;">Who I'd like to meet:</b><br />
+          ppl from town kb</p>
+        </div>
+      </div>
+
+      <div class="orange-box">
+        <div class="orange-header">lukamodric's Friend Space (Top 8)</div>
+        <div class="orange-body">
+          <b>lukamodric has <span style="color:#cc0000;">8</span> Friends.</b>
+          <div class="top8-grid">
+            <div class="friend-card">
+              <a href="sergio.html">ramos444</a>
+              <img src="https://via.placeholder.com/90?text=ramos444" alt="ramos444" />
+            </div>
+            <div class="friend-card">
+              <a href="#">carliii_</a>
+              <img src="https://via.placeholder.com/90?text=carliii_" alt="carliii_" />
+            </div>
+            <div class="friend-card">
+              <a href="#">djdiora</a>
+              <img src="https://via.placeholder.com/90?text=djdiora" alt="djdiora" />
+            </div>
+            <div class="friend-card">
+              <a href="#">edusilva</a>
+              <img src="https://via.placeholder.com/90?text=edusilva" alt="edusilva" />
+            </div>
+            <div class="friend-card">
+              <a href="#">nandot</a>
+              <img src="https://via.placeholder.com/90?text=nandot" alt="nandot" />
+            </div>
+            <div class="friend-card">
+              <a href="#">mirian</a>
+              <img src="https://via.placeholder.com/90?text=mirian" alt="mirian" />
+            </div>
+            <div class="friend-card">
+              <a href="#">reneramos</a>
+              <img src="https://via.placeholder.com/90?text=reneramos" alt="reneramos" />
+            </div>
+            <div class="friend-card">
+              <a href="#">raúlalbiol</a>
+              <img src="https://via.placeholder.com/90?text=raulalbiol" alt="raúlalbiol" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="orange-box">
+        <div class="orange-header">lukamodric's friends comments</div>
+        <div class="orange-body">
+          <div class="comment-row">
+            <div class="comment-user">
+              <a href="#">nandot</a>
+              <img src="https://via.placeholder.com/80?text=nandot" alt="nandot" />
+            </div>
+            <div class="comment-text">
+              <div class="comment-date">1/15/2002</div>
+              el mejor nuevo mediocampistaaa
+            </div>
+          </div>
+
+          <div class="comment-row">
+            <div class="comment-user">
+              <a href="#">djdiora</a>
+              <img src="https://via.placeholder.com/80?text=djdiora" alt="djdiora" />
+            </div>
+            <div class="comment-text">
+              <div class="comment-date">1/15/2002</div>
+              brate, napokon si nabavio MySpace, a sad si u drugoj državi!? nabijem te...
+            </div>
+          </div>
+
+          <div class="comment-row">
+            <div class="comment-user">
+              <a href="sergio.html">ramos444</a>
+              <img src="https://via.placeholder.com/80?text=ramos444" alt="ramos444" />
+            </div>
+            <div class="comment-text">
+              <div class="comment-date">1/15/2002</div>
+              mejor defensor en camas 😎 cuando te pasas por mi perfil?
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
 
