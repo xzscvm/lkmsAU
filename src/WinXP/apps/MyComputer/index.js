@@ -23,7 +23,6 @@ import cd from 'assets/windowsIcons/111(48x48).png';
 import dropdown from 'assets/windowsIcons/dropdown.png';
 import pullup from 'assets/windowsIcons/pullup.png';
 import logo from 'assets/github-logo.png';
-import mine from 'assets/minesweeper/mine-icon.png';
 import windows from 'assets/windowsIcons/windows.png';
 
 function MyComputer({ onClose }) {
@@ -207,61 +206,6 @@ function MyComputer({ onClose }) {
                 </div>
               </div>
             </div>
-            <div className="com__content__left__card">
-              <div className="com__content__left__card__header">
-                <div className="com__content__left__card__header__text">
-                  Details
-                </div>
-                <img
-                  src={pullup}
-                  alt=""
-                  className="com__content__left__card__header__img"
-                />
-              </div>
-              <div className="com__content__left__card__content">
-                <div className="com__content__left__card__row">
-                  <iframe
-                    title="ghbtn"
-                    style={{ margin: '0 0 3px -1px', height: '30px' }}
-                    src="https://ghbtns.com/github-btn.html?user=ShizukuIchi&repo=winXP&type=star&count=true&size=large"
-                    frameBorder="0"
-                    scrolling="0"
-                    width="170px"
-                    height="20px"
-                  />
-                </div>
-                <div className="com__content__left__card__row">
-                  <img
-                    className="com__content__left__card__img"
-                    src="https://cdn.iconscout.com/icon/free/png-256/medium-1425876-1205067.png"
-                    alt="control"
-                  />
-                  <a
-                    href="https://medium.com/@ShizukuIchi"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="com__content__left__card__text link"
-                  >
-                    Medium
-                  </a>
-                </div>
-                <div className="com__content__left__card__row">
-                  <img
-                    className="com__content__left__card__img"
-                    src={mine}
-                    alt="control"
-                  />
-                  <a
-                    href="https://github.com/ShizukuIchi/minesweeper"
-                    target="_blank"
-                    rel="noreferrer"
-                    className="com__content__left__card__text link"
-                  >
-                    Minesweeper
-                  </a>
-                </div>
-              </div>
-            </div>
           </div>
           <div className="com__content__right">
             <div className="com__content__right__card">
@@ -289,7 +233,7 @@ function MyComputer({ onClose }) {
                   />
                   <div className="com__content__right__card__img-container">
                     <div className="com__content__right__card__text">
-                      User's Documents
+                      Luka's Documents
                     </div>
                   </div>
                 </div>
@@ -333,39 +277,22 @@ function MyComputer({ onClose }) {
                 </div>
               </div>
             </div>
-            <div className="com__content__right__card com__content__right__card--me">
+            <div className="com__content__right__card">
               <div className="com__content__right__card__header">
-                About Me :)
+                Credits
               </div>
               <div className="com__content__right__card__content">
-                <a
-                  href="https://github.com/ShizukuIchi"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="com__content__right__card__item--me"
-                >
+                <div className="com__content__right__card__item--me">
                   <img
                     className="com__content__right__card__img"
                     src={logo}
-                    alt="control"
-                  />
-                  <div className="com__content__right__card__text">Github</div>
-                </a>
-                <a
-                  href="https://sh1zuku.csie.io"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="com__content__right__card__item--me"
-                >
-                  <img
-                    className="com__content__right__card__img"
-                    src="https://a.ppy.sh/2926513_1448497605.png"
-                    alt="control"
+                    alt="base ui"
                   />
                   <div className="com__content__right__card__text">
-                    My Website
+                    Base XP UI: ShizukuIchi/winXP (MIT) · MySpace HTML &amp; AU
+                    by xzscvm
                   </div>
-                </a>
+                </div>
               </div>
             </div>
           </div>
@@ -713,9 +640,11 @@ const Div = styled.div`
     width: 45px;
     height: 45px;
     margin-right: 5px;
+    flex-shrink: 0;
   }
   .com__content__right__card__text {
-    white-space: nowrap;
+    white-space: normal;
+    line-height: 16px;
     height: 100%;
   }
   .com__content__right__card--me {
@@ -735,7 +664,7 @@ const Div = styled.div`
   .com__content__right__card__item--me {
     display: flex;
     align-items: center;
-    width: 200px;
+    width: 100%;
     margin-bottom: 15px;
     height: auto;
     & > * {
@@ -745,7 +674,7 @@ const Div = styled.div`
       transform: rotate(-10deg) scale(0.9);
     }
     &:hover .com__content__right__card__text {
-      transform: scale(1.2);
+      transform: scale(1.05);
       transition-timing-function: cubic-bezier(0.23, 1.93, 0.59, -0.15);
     }
   }
