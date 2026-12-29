@@ -60,6 +60,7 @@ const SCRIPTED_SEQUENCES = {
   ramos444: [
     { from: 'ramos444', time: '01:16', text: 'ya bueno, pero no te duermas que luego no contestas' },
     { from: 'modric10_', time: '01:17', text: "I'm awake, relax... who else's photos would I even be looking at?" },
+    { from: 'sistema', time: '01:18', text: '— ramos444 te ha enviado un zumbido —', isNudge: true },
     { from: 'ramos444', time: '01:18', text: 'no sé, tú sabrás, q te veo muy entretenío' },
     { from: 'modric10_', time: '01:19', text: 'stop being dramatic, come here and send a nudge if you miss me that much' },
     { from: 'ramos444', time: '01:20', text: 'no me digas dos veces lo del zumbido eh' },
@@ -99,6 +100,28 @@ function loadThreads() {
   }
 }
 
+function playNudgeSound() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    [0, 0.11, 0.22].forEach((offset, idx) => {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = idx % 2 === 0 ? 'sawtooth' : 'square';
+      osc.frequency.setValueAtTime(idx === 1 ? 165 : 220, now + offset);
+      gain.gain.setValueAtTime(0.06, now + offset);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.09);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now + offset);
+      osc.stop(now + offset + 0.095);
+    });
+    setTimeout(() => ctx.close().catch(() => {}), 500);
+  } catch (_) {}
+}
+
 export default function MsnMessenger() {
   const [signedIn, setSignedIn] = useState(true);
   const [loginEmail, setLoginEmail] = useState('modric10_@hotmail.com');
@@ -110,11 +133,12 @@ export default function MsnMessenger() {
   const [nudge, setNudge] = useState(false);
   const [notice, setNotice] = useState('');
 
-  const [typingLive, setTypingLive] = useState(null); // { contactId, from, time, text }
+  const [typingLive, setTypingLive] = useState(null);
   const [sergioReplyTyping, setSergioReplyTyping] = useState(false);
 
   const runningSeqRef = useRef({});
   const sergioTimerRef = useRef(null);
+  const nudgeTimerRef = useRef(null);
 
   useEffect(() => {
     try {
@@ -125,8 +149,16 @@ export default function MsnMessenger() {
   useEffect(() => {
     return () => {
       if (sergioTimerRef.current) clearTimeout(sergioTimerRef.current);
+      if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
     };
   }, []);
+
+  function shakeAndBeep() {
+    playNudgeSound();
+    setNudge(true);
+    if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
+    nudgeTimerRef.current = setTimeout(() => setNudge(false), 450);
+  }
 
   useEffect(() => {
     if (!signedIn) return;
@@ -154,7 +186,6 @@ export default function MsnMessenger() {
         if (cancelled) break;
 
         if (step.from === 'modric10_') {
-          // Simulación letra por letra de Luka
           for (let i = 1; i <= step.text.length; i += 1) {
             if (cancelled) break;
             setTypingLive({
@@ -178,8 +209,19 @@ export default function MsnMessenger() {
               [selectedId]: [...list, { from: step.from, time: step.time, text: step.text }],
             };
           });
+        } else if (step.from === 'sistema') {
+          if (step.isNudge) shakeAndBeep();
+          setThreads((prev) => {
+            const list = prev[selectedId] || [];
+            if (list.some((m) => m.from === step.from && m.text === step.text)) {
+              return prev;
+            }
+            return {
+              ...prev,
+              [selectedId]: [...list, { from: step.from, time: step.time, text: step.text }],
+            };
+          });
         } else {
-          // Indicador de escritura de Sergio antes de caer su mensaje
           setTypingLive({
             contactId: selectedId,
             from: step.from,
@@ -267,9 +309,8 @@ export default function MsnMessenger() {
   }
 
   function triggerNudge() {
-    setNudge(true);
+    shakeAndBeep();
     appendSystem('— Has enviado un zumbido —');
-    setTimeout(() => setNudge(false), 450);
   }
 
   function clearHistory() {
