@@ -20,14 +20,24 @@
       color: #fff;
       width: 800px;
       margin: 0 auto;
-      padding: 10px;
+      padding: 8px 12px;
       box-sizing: border-box;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
-    .ms-logo { font-size: 22px; font-weight: bold; letter-spacing: -1px; }
-    .ms-logo span { font-size: 11px; font-weight: normal; display: block; }
+    .ms-logo { display: flex; align-items: center; }
+    .ms-logo-img {
+      height: 64px;
+      max-width: 340px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+    .ms-search input {
+      width: 140px;
+      font-size: 10px;
+    }
     .ms-nav {
       background-color: #6699cc;
       width: 800px;
@@ -153,19 +163,27 @@
 <body>
 
   <div class="ms-header">
-    <div class="ms-logo">MySpace.com<span>a place for friends</span></div>
-    <div><input type="text" placeholder="Search MySpace" style="font-size:10px;" /> <button style="font-size:10px;">Search</button></div>
+    <div class="ms-logo">
+      <img
+        src="https://i.postimg.cc/QCZm7tYz/Myspace-Logo-2004.png"
+        alt="myspace - a place for friends"
+        class="ms-logo-img"
+      />
+    </div>
+    <div class="ms-search">
+      <input type="text" placeholder="Search MySpace" />
+      <button style="font-size:10px;">Search</button>
+    </div>
   </div>
   <div class="ms-nav">
-    <a href="#">Home</a> | <a href="#">Browse</a> | <a href="#">Search</a> | <a href="#">Invite</a> | <a href="#">Mail</a> | <a href="#">Blog</a> | <a href="#">Music</a>
+    <a href="myspace.html">Home</a> | <a href="sergio.html">ramos444</a> | <a href="#">Browse</a> | <a href="#">Search</a> | <a href="#">Invite</a> | <a href="#">Mail</a> | <a href="#">Blog</a> | <a href="#">Music</a>
   </div>
 
   <div class="ms-container">
     <div class="ms-left">
       <h1 class="profile-name">lukamodric</h1>
       <div class="profile-top">
-        <!-- Reemplaza con el link de tu foto de Luka -->
-        <img class="profile-pic" src="https://via.placeholder.com/140?text=modric10_" alt="lukamodric" />
+        <img class="profile-pic" src="https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg" alt="lukamodric" />
         <div class="profile-info">
           <p>Luka Modrić<br />9/9/85</p>
           <p>Male<br />Camas<br />SPAIN</p>
@@ -174,7 +192,9 @@
         </div>
       </div>
 
-              <div class="blue-box-body contact-grid">
+      <div class="blue-box">
+        <div class="blue-box-header">Contacting lukamodric</div>
+        <div class="blue-box-body contact-grid">
           <a href="#">Send Message</a>
           <a href="#">Forward to Friend</a>
           <a href="#">Add to Friends</a>
@@ -209,4 +229,87 @@
       <div class="orange-box">
         <div class="orange-header">lukamodric's Blurbs</div>
         <div class="orange-body">
-          <p><b style="
+          <p><b style="color:#ff6600;">About me:</b><br />
+          ej i'm luka im a transfer student from zadar to camas :p i go to IES camas and play football<br />
+          i speak hrvatski, english, and bad spanish<br />
+          pozz</p>
+          <p><b style="color:#ff6600;">Who I'd like to meet:</b><br />
+          ppl from town kb</p>
+        </div>
+      </div>
+
+      <div class="orange-box">
+        <div class="orange-header">lukamodric's Friend Space (Top 8)</div>
+        <div class="orange-body">
+          <b>lukamodric has <span style="color:#cc0000;">6</span> Friends.</b>
+          <div class="top8-grid">
+            <div class="friend-card">
+              <a href="sergio.html">ramos444</a>
+              <img src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
+            </div>
+            <div class="friend-card">
+              <a href="#">carliii_</a>
+              <img src="https://i.postimg.cc/3JVX0WyR/IMG-2812.jpg" alt="carliii_" />
+            </div>
+            <div class="friend-card">
+              <a href="#">djdiora</a>
+              <img src="https://i.postimg.cc/HL7kNs3w/IMG-2817.jpg" alt="djdiora" />
+            </div>
+            <div class="friend-card">
+              <a href="#">edusilva</a>
+              <img src="https://i.postimg.cc/zfRGQXpw/IMG-2822.jpg" alt="edusilva" />
+            </div>
+            <div class="friend-card">
+              <a href="#">nandot</a>
+              <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
+            </div>
+            <div class="friend-card">
+              <a href="#">mandzkc</a>
+              <img src="https://i.postimg.cc/Zqy5QKjx/IMG-2824.jpg" alt="mandzkc" />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="orange-box">
+        <div class="orange-header">lukamodric's friends comments</div>
+        <div class="orange-body">
+          <div class="comment-row">
+            <div class="comment-user">
+              <a href="sergio.html">ramos444</a>
+              <img src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
+            </div>
+            <div class="comment-text">
+              <div class="comment-date">1/15/2002</div>
+              responde ya pesao
+            </div>
+          </div>
+
+          <div class="comment-row">
+            <div class="comment-user">
+              <a href="#">djdiora</a>
+              <img src="https://i.postimg.cc/HL7kNs3w/IMG-2817.jpg" alt="djdiora" />
+            </div>
+            <div class="comment-text">
+              <div class="comment-date">1/15/2002</div>
+              brate, napokon si nabavio MySpace, a sad si u drugoj državi!? nabijem te...
+            </div>
+          </div>
+
+          <div class="comment-row">
+            <div class="comment-user">
+              <a href="#">nandot</a>
+              <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
+            </div>
+            <div class="comment-text">
+              <div class="comment-date">1/15/2002</div>
+              el mejor nuevo mediocampistaaa
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
