@@ -136,12 +136,8 @@ function InternetExplorer({ onClose }) {
         <div className="ie__address_bar__title">Address</div>
         <div className="ie__address_bar__content">
           <img src={ie} alt="ie" className="ie__address_bar__content__img" />
-          <div className="ie__address_bar__content__text">
-            {`https://www.google.com.tw${
-              state.route === 'search'
-                ? `/search?q=${encodeURIComponent(state.query)}`
-                : ''
-            }`}
+                    <div className="ie__address_bar__content__text">
+            http://www.myspace.com/lukamodric
           </div>
           <img
             src={dropdown}
@@ -163,13 +159,12 @@ function InternetExplorer({ onClose }) {
           />
         </div>
       </section>
-      <div className="ie__content">
+            <div className="ie__content">
         <div className="ie__content__inner">
-          <Google
-            route={state.route}
-            query={state.query}
-            onSearch={onSearch}
-            goMain={goMain}
+          <iframe
+            src={`${process.env.PUBLIC_URL}/myspace.html`}
+            title="MySpace"
+            style={{ width: '100%', height: '100%', border: 'none' }}
           />
         </div>
       </div>
