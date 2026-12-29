@@ -181,6 +181,31 @@
     }
     .comment-text { flex: 1; font-size: 10px; }
     .comment-date { font-weight: bold; margin-bottom: 4px; color: #333; }
+
+    .ms-comment-form {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 10px;
+      align-items: center;
+    }
+    .ms-comment-input {
+      flex: 1;
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      padding: 4px 6px;
+      border: 1px solid #111;
+      background: rgba(255, 255, 255, 0.9);
+    }
+    .ms-comment-btn {
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      padding: 4px 8px;
+      border: 1px solid #111;
+      background: #d9d9d9;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    .ms-comment-btn:hover { background: #e8e8e8; }
   </style>
 </head>
 <body>
@@ -309,9 +334,21 @@
         <div class="ms-card">
           <div class="ms-card-header">
             <span>ramos444's friends comments</span>
-            <a href="#" style="font-size:10px; font-weight:normal;">Add comment</a>
+            <a href="#ms-comment-input" style="font-size:10px; font-weight:normal;">Add comment</a>
           </div>
           <div class="ms-card-body">
+            <form id="ms-comment-form" class="ms-comment-form">
+              <input
+                id="ms-comment-input"
+                class="ms-comment-input"
+                type="text"
+                placeholder="Escribe un comentario como modric10_..."
+              />
+              <button type="submit" class="ms-comment-btn">Post Comment</button>
+            </form>
+
+            <div id="ms-dynamic-comments"></div>
+
             <div class="comment-row">
               <div class="comment-user">
                 <a href="#">nandot</a>
@@ -351,14 +388,84 @@
   </div>
 
   <script>
-    document.querySelectorAll('a[href*="myspace"]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        if (window.parent && window.parent !== window) {
-          e.preventDefault();
-          window.parent.postMessage({ type: 'OPEN_PROFILE', profile: 'luka' }, '*');
-        }
+    function bindProfileLinks(root) {
+      root.querySelectorAll('a[href*="myspace"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (window.parent && window.parent !== window) {
+            e.preventDefault();
+            window.parent.postMessage({ type: 'OPEN_PROFILE', profile: 'luka' }, '*');
+          }
+        });
       });
-    });
+    }
+
+    bindProfileLinks(document);
+
+    (function () {
+      var STORAGE_KEY = 'lkms_sergio_comments_v1';
+      var AVATAR = 'https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg';
+      var form = document.getElementById('ms-comment-form');
+      var input = document.getElementById('ms-comment-input');
+      var list = document.getElementById('ms-dynamic-comments');
+
+      function loadComments() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveComments(items) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        } catch (_) {}
+      }
+
+      function escapeHtml(str) {
+        return str
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function render() {
+        var items = loadComments();
+        list.innerHTML = items.map(function (c) {
+          return (
+            '<div class="comment-row">' +
+              '<div class="comment-user">' +
+                '<a href="myspace.html">modric10_</a>' +
+                '<img src="' + AVATAR + '" alt="modric10_" />' +
+              '</div>' +
+              '<div class="comment-text">' +
+                '<div class="comment-date">' + escapeHtml(c.date) + '</div>' +
+                escapeHtml(c.text) +
+              '</div>' +
+            '</div>'
+          );
+        }).join('');
+        bindProfileLinks(list);
+      }
+
+      if (form && input && list) {
+        form.addEventListener('submit', function (e) {
+          e.preventDefault();
+          var text = (input.value || '').trim();
+          if (!text) return;
+          var items = loadComments();
+          items.unshift({
+            text: text,
+            date: new Date().toLocaleDateString()
+          });
+          saveComments(items);
+          input.value = '';
+          render();
+        });
+        render();
+      }
+    })();
   </script>
 </body>
 </html>
+
