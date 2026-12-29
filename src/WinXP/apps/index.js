@@ -5,6 +5,7 @@ import MyComputer from './MyComputer';
 import Notepad from './Notepad';
 import Winamp from './Winamp';
 import Paint from './Paint';
+import MsnMessenger from './MsnMessenger';
 import iePaper from 'assets/windowsIcons/ie-paper.png';
 import ie from 'assets/windowsIcons/ie.png';
 import mine from 'assets/minesweeper/mine-icon.png';
@@ -16,6 +17,8 @@ import notepadLarge from 'assets/windowsIcons/327(32x32).png';
 import winamp from 'assets/windowsIcons/winamp.png';
 import paintLarge from 'assets/windowsIcons/680(32x32).png';
 import paint from 'assets/windowsIcons/680(16x16).png';
+
+const msnIcon = 'https://i.postimg.cc/Pr9VHh7P/MSN-Messenger.png';
 
 const gen = () => {
   let id = -1;
@@ -151,6 +154,13 @@ export const defaultIconState = [
     icon: paintLarge,
     title: 'Paint',
     component: Paint,
+    isFocus: false,
+  },
+  {
+    id: 6,
+    icon: msnIcon,
+    title: 'Windows Messenger',
+    component: MsnMessenger,
     isFocus: false,
   },
 ];
@@ -292,6 +302,35 @@ export const appSettings = {
     maximized: window.innerWidth < 800,
     multiInstance: true,
   },
+  'Windows Messenger': {
+    header: {
+      icon: msnIcon,
+      title: 'Windows Messenger',
+    },
+    component: MsnMessenger,
+    defaultSize: {
+      width: 520,
+      height: 430,
+    },
+    defaultOffset: {
+      x: 310,
+      y: 80,
+    },
+    resizable: true,
+    minimized: false,
+    maximized: window.innerWidth < 800,
+    multiInstance: false,
+  },
 };
 
-export { InternetExplorer, Minesweeper, ErrorBox, MyComputer, Notepad, Winamp };
+export {
+  InternetExplorer,
+  Minesweeper,
+  ErrorBox,
+  MyComputer,
+  Notepad,
+  Winamp,
+  Paint,
+  MsnMessenger,
+};
+
