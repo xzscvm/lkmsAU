@@ -72,7 +72,7 @@ function InternetExplorer({ onClose }) {
 
   const [addressInput, setAddressInput] = useState(currentProfile.url);
   const [statusText, setStatusText] = useState('Done');
-  const [showComments, setShowComments] = useState(true);
+  const [showComments, setShowComments] = useState(false);
   const [commentText, setCommentText] = useState('');
 
   const [commentsByProfile, setCommentsByProfile] = useState(() => {
