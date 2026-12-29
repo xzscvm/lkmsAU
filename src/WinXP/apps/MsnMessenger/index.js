@@ -77,12 +77,11 @@ const LUKA_TURNS = {
     },
     {
       luka: '?',
-      lukaFollowup: 'chau',
       sergio: 'noooooooooo',
     },
     {
-      luka: 'vale, luego te escribo',
-      sergio: null,
+      luka: 'chau',
+      sergio: 'vale, luego te escribo',
     },
   ],
   carliii_: [
@@ -292,13 +291,6 @@ export default function MsnMessenger() {
         const additions = [];
 
         if (currentTurn) {
-          if (currentTurn.lukaFollowup) {
-            additions.push({
-              from: 'modric10_',
-              time: replyNow,
-              text: currentTurn.lukaFollowup,
-            });
-          }
           if (currentTurn.sergio) {
             if (currentTurn.sergioIsNudge) shakeAndBeep();
             additions.push({
@@ -729,3 +721,4 @@ const miniActionStyle = {
 
 const icon12 = { width: 12, height: 12 };
 const icon14 = { width: 14, height: 14 };
+
