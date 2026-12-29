@@ -349,5 +349,16 @@
       </div>
     </div>
   </div>
+
+  <script>
+    document.querySelectorAll('a[href*="myspace"]').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (window.parent && window.parent !== window) {
+          e.preventDefault();
+          window.parent.postMessage({ type: 'OPEN_PROFILE', profile: 'luka' }, '*');
+        }
+      });
+    });
+  </script>
 </body>
 </html>
