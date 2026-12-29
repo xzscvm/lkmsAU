@@ -161,4 +161,5 @@ export default function MsnMessenger() {
               <div>
                 <strong>{c.name}</strong>
               </div>
-              <div style={{ fontSize: 10, color: '#445
+            <div style={{ fontSize: 10, color: '#445' }}>{c.status}</div>
+
