@@ -26,8 +26,13 @@
       justify-content: space-between;
       align-items: center;
     }
-    .ms-logo { font-size: 22px; font-weight: bold; letter-spacing: -1px; }
-    .ms-logo span { font-size: 11px; font-weight: normal; display: block; }
+    .ms-logo { display: flex; align-items: center; }
+    .ms-logo-img {
+      height: 44px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
     .ms-nav {
       background-color: #6699cc;
       width: 800px;
@@ -137,22 +142,4 @@
     }
     .comment-text {
       flex: 1;
-      background-color: #f9d6b4;
-      padding: 8px 10px;
-    }
-    .comment-date { font-weight: bold; margin-bottom: 6px; font-size: 10px; }
-
-    .url-box {
-      border: 1px solid #6699cc;
-      padding: 5px;
-      font-size: 10px;
-      margin-bottom: 15px;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="ms-header">
-    <div class="ms-logo">MySpace.com<span>a place for friends</span></div>
-    <div><input type="text" placeholder="Search MySpace" style="font-size:10px;" /> <button style="font-size:10px;">Search</button></div>
-  </div>
+      background
