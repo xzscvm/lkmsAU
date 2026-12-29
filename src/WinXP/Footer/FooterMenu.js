@@ -39,9 +39,13 @@ function FooterMenu({ className, onClick }) {
   }
   return (
     <div className={className}>
-      <header>
-        <img className="header__img" src={user} alt="avatar" />
-        <span className="header__text">User</span>
+    <header>
+        <img
+          className="header__img"
+          src="https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg"
+          alt="avatar"
+        />
+        <span className="header__text">Luka</span>
       </header>
       <section className="menu" onMouseOver={onMouseOver}>
         <hr className="orange-hr" />
