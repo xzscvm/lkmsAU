@@ -20,19 +20,24 @@
       color: #fff;
       width: 800px;
       margin: 0 auto;
-      padding: 10px;
+      padding: 8px 12px;
       box-sizing: border-box;
       display: flex;
       justify-content: space-between;
       align-items: center;
     }
+    .ms-logo { display: flex; align-items: center; }
     .ms-logo-img {
-  height: 64px; /* antes 44px; súbelo a 72px si lo quieres aún más grande */
-  max-width: 340px;
-  width: auto;
-  display: block;
-  filter: brightness(0) invert(1);
-}
+      height: 64px;
+      max-width: 340px;
+      width: auto;
+      display: block;
+      filter: brightness(0) invert(1);
+    }
+    .ms-search input {
+      width: 140px;
+      font-size: 10px;
+    }
     .ms-nav {
       background-color: #6699cc;
       width: 800px;
@@ -142,4 +147,42 @@
     }
     .comment-text {
       flex: 1;
-      background
+      background-color: #f9d6b4;
+      padding: 8px 10px;
+    }
+    .comment-date { font-weight: bold; margin-bottom: 6px; font-size: 10px; }
+
+    .url-box {
+      border: 1px solid #6699cc;
+      padding: 5px;
+      font-size: 10px;
+      margin-bottom: 15px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="ms-header">
+    <div class="ms-logo">
+      <img
+        src="https://i.postimg.cc/QCZm7tYz/Myspace-Logo-2004.png"
+        alt="myspace - a place for friends"
+        class="ms-logo-img"
+      />
+    </div>
+    <div class="ms-search">
+      <input type="text" placeholder="Search MySpace" />
+      <button style="font-size:10px;">Search</button>
+    </div>
+  </div>
+  <div class="ms-nav">
+    <a href="myspace.html">Home</a> | <a href="#">Browse</a> | <a href="#">Search</a> | <a href="#">Invite</a> | <a href="#">Mail</a> | <a href="#">Blog</a> | <a href="#">Music</a>
+  </div>
+
+  <div class="ms-container">
+    <div class="ms-left">
+      <h1 class="profile-name">ramos444</h1>
+      <div class="profile-top">
+        <img class="profile-pic" src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
+        <div class="profile-info">
+          <p>Sergio<br />3/30
