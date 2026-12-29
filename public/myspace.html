@@ -5,26 +5,36 @@
   <title>MySpace.com - lukamodric - 16 - Male - CAMAS, ES</title>
   <style>
     body {
-      background-color: #e5e5e5;
+      background-color: #cfcfcf;
+      background-image: url("https://i.postimg.cc/G2D2NhLX/%E2%81%B0.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
       font-family: Verdana, Arial, Helvetica, sans-serif;
       font-size: 11px;
       margin: 0;
-      padding: 0;
+      padding: 0 0 32px;
       color: #000;
     }
     a { color: #003399; text-decoration: none; font-weight: bold; }
     a:hover { text-decoration: underline; color: #cc0000; }
 
+    .ms-shell {
+      width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Caja azul del logo arriba */
     .ms-header {
       background-color: #003399;
       color: #fff;
-      width: 800px;
-      margin: 0 auto;
       padding: 8px 12px;
       box-sizing: border-box;
       display: flex;
       justify-content: space-between;
       align-items: center;
+      border: 1.5px solid #111;
+      border-bottom: none;
     }
     .ms-logo { display: flex; align-items: center; }
     .ms-logo-img {
@@ -40,276 +50,300 @@
     }
     .ms-nav {
       background-color: #6699cc;
-      width: 800px;
-      margin: 0 auto;
       padding: 5px 10px;
       box-sizing: border-box;
       font-size: 11px;
       text-align: center;
+      border: 1.5px solid #111;
+      margin-bottom: 12px;
     }
     .ms-nav a { color: #fff; margin: 0 6px; font-weight: normal; }
 
-    .ms-container {
-      width: 800px;
-      margin: 0 auto;
-      background-color: #fff;
-      padding: 15px;
-      box-sizing: border-box;
+    /* Grid de dos columnas con separación real entre cajas */
+    .ms-grid {
       display: flex;
-      gap: 20px;
-      min-height: 100vh;
+      gap: 14px;
+      align-items: flex-start;
     }
     .ms-left { width: 300px; flex-shrink: 0; }
-    .ms-right { flex: 1; }
+    .ms-right { flex: 1; min-width: 0; }
 
-    .profile-name { font-size: 18px; font-weight: bold; margin: 0 0 8px 0; }
-    .profile-top { display: flex; gap: 10px; margin-bottom: 12px; }
+    /* Contenedores flotantes separados */
+    .ms-card {
+      background-color: rgba(236, 236, 236, 0.82);
+      border: 1.5px solid #111;
+      margin-bottom: 12px;
+      box-sizing: border-box;
+    }
+    .ms-card-header {
+      background-color: rgba(205, 205, 205, 0.92);
+      border-bottom: 1px solid #111;
+      padding: 4px 8px;
+      font-weight: bold;
+      color: #111;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ms-card-body {
+      padding: 8px;
+      line-height: 1.45;
+    }
+
+    .profile-name { font-size: 16px; font-weight: bold; margin: 0 0 6px 0; }
+    .profile-top { display: flex; gap: 10px; }
     .profile-pic {
       width: 140px;
       height: 140px;
       object-fit: cover;
-      border: 1px solid #000;
+      border: 1.5px solid #111;
       background: #ddd;
+      flex-shrink: 0;
     }
     .profile-info p { margin: 3px 0; font-size: 10px; }
-    .online-badge { color: #009900; font-weight: bold; margin-top: 8px; display: block; }
+    .online-badge { color: #007700; font-weight: bold; margin-top: 6px; display: block; }
+    .profile-sublinks {
+      border-top: 1px solid #111;
+      margin-top: 8px;
+      padding-top: 5px;
+      font-size: 10px;
+    }
 
-    .blue-box {
-      border: 2px solid #6699cc;
-      margin-bottom: 15px;
-    }
-    .blue-box-header {
-      background-color: #6699cc;
-      color: #fff;
-      font-weight: bold;
-      padding: 4px 6px;
-    }
-    .blue-box-body { padding: 6px; font-size: 10px; }
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px;
+      gap: 6px 10px;
+      font-size: 10px;
     }
 
-    .orange-box { margin-bottom: 15px; }
-    .orange-header {
-      background-color: #ffcc99;
-      color: #ff6600;
-      font-weight: bold;
-      padding: 4px 8px;
+    .interests-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10px;
     }
-    .orange-body { padding: 8px; line-height: 1.5; }
-    .extended-network {
-      border: 2px solid #000;
-      text-align: center;
-      padding: 15px;
-      font-size: 14px;
+    .interests-table td {
+      vertical-align: top;
+      padding: 2px 4px 2px 0;
+    }
+    .interests-table td:first-child {
+      width: 66px;
       font-weight: bold;
-      margin-bottom: 15px;
+    }
+
+    .network-banner {
+      text-align: center;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: bold;
     }
 
     .top8-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 10px;
+      gap: 8px;
       text-align: center;
-      margin-top: 8px;
+      margin-top: 6px;
     }
+    .friend-card { font-size: 10px; }
     .friend-card img {
-      width: 90px;
-      height: 90px;
+      width: 84px;
+      height: 84px;
       object-fit: cover;
-      border: 1px solid #003399;
+      border: 1.5px solid #111;
       display: block;
-      margin: 4px auto 0;
+      margin: 3px auto 0;
       background: #eee;
     }
 
     .comment-row {
       display: flex;
-      margin-bottom: 10px;
-      border: 1px solid #fff;
+      gap: 8px;
+      background-color: rgba(255, 255, 255, 0.55);
+      border: 1px solid #111;
+      padding: 6px;
+      margin-bottom: 8px;
     }
+    .comment-row:last-child { margin-bottom: 0; }
     .comment-user {
-      width: 120px;
-      background-color: #ff9933;
-      padding: 8px;
+      width: 96px;
       text-align: center;
       flex-shrink: 0;
+      font-size: 10px;
     }
     .comment-user img {
-      width: 80px;
-      height: 80px;
+      width: 72px;
+      height: 72px;
       object-fit: cover;
-      border: 1px solid #000;
-      margin-top: 5px;
+      border: 1px solid #111;
+      display: block;
+      margin: 4px auto 0;
       background: #eee;
     }
-    .comment-text {
-      flex: 1;
-      background-color: #f9d6b4;
-      padding: 8px 10px;
-    }
-    .comment-date { font-weight: bold; margin-bottom: 6px; font-size: 10px; }
-
-    .url-box {
-      border: 1px solid #6699cc;
-      padding: 5px;
-      font-size: 10px;
-      margin-bottom: 15px;
-    }
+    .comment-text { flex: 1; font-size: 10px; }
+    .comment-date { font-weight: bold; margin-bottom: 4px; color: #333; }
   </style>
 </head>
 <body>
-
-  <div class="ms-header">
-    <div class="ms-logo">
-      <img
-        src="https://i.postimg.cc/QCZm7tYz/Myspace-Logo-2004.png"
-        alt="myspace - a place for friends"
-        class="ms-logo-img"
-      />
+  <div class="ms-shell">
+    <div class="ms-header">
+      <div class="ms-logo">
+        <img
+          src="https://i.postimg.cc/QCZm7tYz/Myspace-Logo-2004.png"
+          alt="myspace - a place for friends"
+          class="ms-logo-img"
+        />
+      </div>
+      <div class="ms-search">
+        <input type="text" placeholder="Search MySpace" />
+        <button style="font-size:10px;">Search</button>
+      </div>
     </div>
-    <div class="ms-search">
-      <input type="text" placeholder="Search MySpace" />
-      <button style="font-size:10px;">Search</button>
+    <div class="ms-nav">
+      <a href="myspace.html">Home</a> | <a href="sergio.html">ramos444</a> | <a href="#">Browse</a> | <a href="#">Search</a> | <a href="#">Invite</a> | <a href="#">Mail</a> | <a href="#">Blog</a> | <a href="#">Music</a>
+    </div>
+
+    <div class="ms-grid">
+      <div class="ms-left">
+        <div class="ms-card">
+          <div class="ms-card-body">
+            <h1 class="profile-name">lukamodric</h1>
+            <div class="profile-top">
+              <img class="profile-pic" src="https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg" alt="lukamodric" />
+              <div class="profile-info">
+                <p><b>Luka Modrić</b><br />9/9/85</p>
+                <p>Male<br />Camas<br />SPAIN</p>
+                <span class="online-badge">● Online Now!</span>
+                <p style="margin-top:8px;">Last Login:<br />1/15/2002</p>
+              </div>
+            </div>
+            <div class="profile-sublinks">
+              View my: <a href="#">Pics</a> | <a href="#">Videos</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">Contacting lukamodric</div>
+          <div class="ms-card-body contact-grid">
+            <a href="#">Send Message</a>
+            <a href="#">Forward to Friend</a>
+            <a href="#">Add to Friends</a>
+            <a href="#">Add to Favorites</a>
+            <a href="#">Instant Message</a>
+            <a href="#">Block User</a>
+            <a href="#">Add to Group</a>
+            <a href="#">Rank User</a>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">lukamodric's Interests</div>
+          <div class="ms-card-body">
+            <table class="interests-table">
+              <tr><td>General:</td><td>Football and Skateboarding</td></tr>
+              <tr><td>Music:</td><td>Colonia, Karma, Daft Punk, and Basement Jaxx</td></tr>
+              <tr><td>Movies:</td><td>Kill Bill, Fine Dead Girls, and Fast and Furious</td></tr>
+              <tr><td>Books:</td><td>Dune</td></tr>
+              <tr><td>Heroes:</td><td>Zvonimir Boban, Ronaldo and Zidane</td></tr>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="ms-right">
+        <div class="ms-card network-banner">
+          lukamodric is in your extended network
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">lukamodric's Blurbs</div>
+          <div class="ms-card-body">
+            <p style="margin-top:0;"><b>About me:</b><br />
+            ej i'm luka im a transfer student from zadar to camas :p i go to IES camas and play football<br />
+            i speak hrvatski, english, and bad spanish<br />
+            pozz</p>
+            <p style="margin-bottom:0;"><b>Who I'd like to meet:</b><br />
+            ppl from town kb</p>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">
+            <span>lukamodric's Friend Space (Top 8)</span>
+            <span style="font-weight:normal; font-size:10px;">See all (100)</span>
+          </div>
+          <div class="ms-card-body">
+            <div class="top8-grid">
+              <div class="friend-card">
+                <a href="sergio.html">ramos444</a>
+                <img src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
+              </div>
+              <div class="friend-card">
+                <a href="#">carliii_</a>
+                <img src="https://i.postimg.cc/3JVX0WyR/IMG-2812.jpg" alt="carliii_" />
+              </div>
+              <div class="friend-card">
+                <a href="#">djdiora</a>
+                <img src="https://i.postimg.cc/HL7kNs3w/IMG-2817.jpg" alt="djdiora" />
+              </div>
+              <div class="friend-card">
+                <a href="#">edusilva</a>
+                <img src="https://i.postimg.cc/zfRGQXpw/IMG-2822.jpg" alt="edusilva" />
+              </div>
+              <div class="friend-card">
+                <a href="#">nandot</a>
+                <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
+              </div>
+              <div class="friend-card">
+                <a href="#">mandzkc</a>
+                <img src="https://i.postimg.cc/Zqy5QKjx/IMG-2824.jpg" alt="mandzkc" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="ms-card">
+          <div class="ms-card-header">
+            <span>lukamodric's friends comments</span>
+            <a href="#" style="font-size:10px; font-weight:normal;">Add comment</a>
+          </div>
+          <div class="ms-card-body">
+            <div class="comment-row">
+              <div class="comment-user">
+                <a href="sergio.html">ramos444</a>
+                <img src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
+              </div>
+              <div class="comment-text">
+                <div class="comment-date">1/15/2002</div>
+                responde ya pesao
+              </div>
+            </div>
+
+            <div class="comment-row">
+              <div class="comment-user">
+                <a href="#">djdiora</a>
+                <img src="https://i.postimg.cc/HL7kNs3w/IMG-2817.jpg" alt="djdiora" />
+              </div>
+              <div class="comment-text">
+                <div class="comment-date">1/15/2002</div>
+                brate, napokon si nabavio MySpace, a sad si u drugoj državi!? nabijem te...
+              </div>
+            </div>
+
+            <div class="comment-row">
+              <div class="comment-user">
+                <a href="#">nandot</a>
+                <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
+              </div>
+              <div class="comment-text">
+                <div class="comment-date">1/15/2002</div>
+                el mejor nuevo mediocampistaaa
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="ms-nav">
-    <a href="myspace.html">Home</a> | <a href="sergio.html">ramos444</a> | <a href="#">Browse</a> | <a href="#">Search</a> | <a href="#">Invite</a> | <a href="#">Mail</a> | <a href="#">Blog</a> | <a href="#">Music</a>
-  </div>
-
-  <div class="ms-container">
-    <div class="ms-left">
-      <h1 class="profile-name">lukamodric</h1>
-      <div class="profile-top">
-        <img class="profile-pic" src="https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg" alt="lukamodric" />
-        <div class="profile-info">
-          <p>Luka Modrić<br />9/9/85</p>
-          <p>Male<br />Camas<br />SPAIN</p>
-          <span class="online-badge">● Online Now!</span>
-          <p style="margin-top:8px;">Last Login:<br />1/15/2002</p>
-        </div>
-      </div>
-
-      <div class="blue-box">
-        <div class="blue-box-header">Contacting lukamodric</div>
-        <div class="blue-box-body contact-grid">
-          <a href="#">Send Message</a>
-          <a href="#">Forward to Friend</a>
-          <a href="#">Add to Friends</a>
-          <a href="#">Add to Favorites</a>
-          <a href="#">Instant Message</a>
-          <a href="#">Block User</a>
-          <a href="#">Add to Group</a>
-          <a href="#">Rank User</a>
-        </div>
-      </div>
-
-      <div class="url-box">
-        <b>MySpace URL:</b><br />
-        http://www.myspace.com/modric10_
-      </div>
-
-      <div class="blue-box">
-        <div class="blue-box-header">lukamodric's Interests</div>
-        <div class="blue-box-body">
-          <p><b>General:</b> Football and Skateboarding</p>
-          <p><b>Music:</b> Colonia, Karma, Daft Punk, and Basement Jaxx</p>
-          <p><b>Movies:</b> Kill Bill, Fine Dead Girls, and Fast and Furious</p>
-          <p><b>Books:</b> Dune</p>
-          <p><b>Heroes:</b> Zvonimir Boban, Ronaldo and Zidane</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="ms-right">
-      <div class="extended-network">lukamodric is in your extended network</div>
-
-      <div class="orange-box">
-        <div class="orange-header">lukamodric's Blurbs</div>
-        <div class="orange-body">
-          <p><b style="color:#ff6600;">About me:</b><br />
-          ej i'm luka im a transfer student from zadar to camas :p i go to IES camas and play football<br />
-          i speak hrvatski, english, and bad spanish<br />
-          pozz</p>
-          <p><b style="color:#ff6600;">Who I'd like to meet:</b><br />
-          ppl from town kb</p>
-        </div>
-      </div>
-
-      <div class="orange-box">
-        <div class="orange-header">lukamodric's Friend Space (Top 8)</div>
-        <div class="orange-body">
-          <b>lukamodric has <span style="color:#cc0000;">100</span> Friends.</b>
-          <div class="top8-grid">
-            <div class="friend-card">
-              <a href="sergio.html">ramos444</a>
-              <img src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
-            </div>
-            <div class="friend-card">
-              <a href="#">carliii_</a>
-              <img src="https://i.postimg.cc/3JVX0WyR/IMG-2812.jpg" alt="carliii_" />
-            </div>
-            <div class="friend-card">
-              <a href="#">djdiora</a>
-              <img src="https://i.postimg.cc/HL7kNs3w/IMG-2817.jpg" alt="djdiora" />
-            </div>
-            <div class="friend-card">
-              <a href="#">edusilva</a>
-              <img src="https://i.postimg.cc/zfRGQXpw/IMG-2822.jpg" alt="edusilva" />
-            </div>
-            <div class="friend-card">
-              <a href="#">nandot</a>
-              <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
-            </div>
-            <div class="friend-card">
-              <a href="#">mandzkc</a>
-              <img src="https://i.postimg.cc/Zqy5QKjx/IMG-2824.jpg" alt="mandzkc" />
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="orange-box">
-        <div class="orange-header">lukamodric's friends comments</div>
-        <div class="orange-body">
-          <div class="comment-row">
-            <div class="comment-user">
-              <a href="sergio.html">ramos444</a>
-              <img src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
-            </div>
-            <div class="comment-text">
-              <div class="comment-date">1/15/2002</div>
-              responde ya pesao
-            </div>
-          </div>
-
-          <div class="comment-row">
-            <div class="comment-user">
-              <a href="#">djdiora</a>
-              <img src="https://i.postimg.cc/HL7kNs3w/IMG-2817.jpg" alt="djdiora" />
-            </div>
-            <div class="comment-text">
-              <div class="comment-date">1/15/2002</div>
-              brate, napokon si nabavio MySpace, a sad si u drugoj državi!? nabijem te...
-            </div>
-          </div>
-
-          <div class="comment-row">
-            <div class="comment-user">
-              <a href="#">nandot</a>
-              <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
-            </div>
-            <div class="comment-text">
-              <div class="comment-date">1/15/2002</div>
-              el mejor nuevo mediocampistaaa
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
 </body>
 </html>
