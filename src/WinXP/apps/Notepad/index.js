@@ -16,11 +16,11 @@ const DEFAULT_NOTE = [
   'hr -> es (idk):',
   '- spavam = duermo',
   '- umoran = cansado',
-  '- kuci / doma = a casa??',
-  '- sutra = manana',
+  '- kuci / doma = a casa?? en casa ??',
+  '- sutra = man ana maÑÑñana MAÑANA ÑÑÑÑÑÑÑ',
   '- nemoj = no / ni se te ocurra',
   '',
-  'also why does my spacebar stick when i type fast ugh',
+  'also why does my spacebar st ick when i type fa Ast ugh',
 ].join('\n');
 
 export default function Notepad({ onClose }) {
