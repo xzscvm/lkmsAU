@@ -270,6 +270,7 @@ function WinXP() {
     const appSetting = Object.values(appSettings).find(
       setting => setting.component === component,
     );
+    if (!appSetting) return;
     dispatch({ type: ADD_APP, payload: appSetting });
   }
   function getFocusedAppId() {
@@ -295,6 +296,8 @@ function WinXP() {
       dispatch({ type: ADD_APP, payload: appSettings.Winamp });
     else if (o === 'Paint')
       dispatch({ type: ADD_APP, payload: appSettings.Paint });
+    else if (o === 'Windows Messenger' || o === 'MSN')
+      dispatch({ type: ADD_APP, payload: appSettings['Windows Messenger'] });
     else if (o === 'Reset AU') {
       if (
         window.confirm(
