@@ -29,8 +29,19 @@ function buildHumanScript(text) {
   const lines = text.split('\n');
 
   lines.forEach((line, lineIdx) => {
-    // Pequeño "duda/backspace" en las líneas más caóticas
-    if (line.includes('maÑÑñana')) {
+    if (line.includes('- remind sergio to ')) {
+      const prefix = '- remind ';
+      const rest = line.slice(prefix.length); // "sergio to fix his myspace top 8"
+      const typo = 'sergi to';
+      const afterTypo = rest.slice('sergio to'.length); // " fix his myspace top 8"
+
+      script.push({ type: 'text', value: prefix });
+      script.push({ type: 'text', value: typo });
+      script.push({ type: 'pause', ms: 280 });
+      script.push({ type: 'backspace', count: typo.length });
+      script.push({ type: 'pause', ms: 140 });
+      script.push({ type: 'text', value: `sergio to${afterTypo}` });
+    } else if (line.includes('maÑÑñana')) {
       const prefix = '- sutra = man ana ';
       script.push({ type: 'text', value: prefix });
       script.push({ type: 'pause', ms: 320 });
@@ -39,6 +50,13 @@ function buildHumanScript(text) {
       script.push({ type: 'backspace', count: 3 });
       script.push({ type: 'pause', ms: 180 });
       script.push({ type: 'text', value: line.slice(prefix.length) });
+    } else if (line.includes('nemoj')) {
+      const idx = line.indexOf('nemoj') + 'nemoj'.length;
+      script.push({ type: 'text', value: line.slice(0, idx) });
+      script.push({ type: 'text', value: ' = nooo' });
+      script.push({ type: 'pause', ms: 260 });
+      script.push({ type: 'backspace', count: 6 });
+      script.push({ type: 'text', value: line.slice(idx) });
     } else if (line.includes('fa Ast')) {
       const idx = line.indexOf('fa Ast');
       script.push({ type: 'text', value: line.slice(0, idx + 4) });
@@ -84,7 +102,6 @@ export default function Notepad({ onClose }) {
     setIsAnimating(true);
     setDocText('');
 
-    // Aplana el guion en micro-acciones por carácter/borrado
     const actions = [];
     SCRIPT.forEach(step => {
       if (step.type === 'pause') {
@@ -143,7 +160,7 @@ export default function Notepad({ onClose }) {
       } else if (action.char === ' ') {
         nextDelay = 45 + Math.random() * 65;
       } else if (Math.random() < 0.04) {
-        nextDelay = 170; // micro-duda humana
+        nextDelay = 170;
       }
 
       timerRef.current = setTimeout(tick, nextDelay);
@@ -183,7 +200,6 @@ export default function Notepad({ onClose }) {
     if (isAnimating) {
       stopAnimation();
     }
-    // handle tabs in text area
     if (e.which === 9) {
       e.preventDefault();
       e.persist();
@@ -279,3 +295,4 @@ const StyledTextarea = styled.textarea`
     padding: 6px;
   }
 `;
+
