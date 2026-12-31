@@ -296,8 +296,8 @@ function MyComputer({ onClose }) {
                       alt="base ui"
                     />
                     <div className="com__content__right__card__text">
-                      Base XP UI: ShizukuIchi/winXP (MIT) · Custom Interactive AU &amp;
-                      more edits by xzscvm (ipl1setsky on twt)
+                      Base XP: ShizukuIchi/winXP (MIT) · Custom Interactive AU,
+                      htmls &amp; more edits by ipl1setsky on twt.
                     </div>
                   </div>
                 </div>
@@ -690,3 +690,4 @@ const Div = styled.div`
 
 export default MyComputer;
 
+export default MyComputer;
