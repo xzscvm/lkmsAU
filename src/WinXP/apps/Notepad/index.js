@@ -270,4 +270,12 @@ const StyledTextarea = styled.textarea`
   ${props => (props.wordWrap ? '' : 'white-space: nowrap; overflow-x: scroll;')}
   overflow-y: scroll;
   border: 1px solid #96abff;
+
+  @media (max-width: 768px) {
+    white-space: pre-wrap;
+    word-break: break-word;
+    overflow-x: hidden;
+    line-height: 18px;
+    padding: 6px;
+  }
 `;
