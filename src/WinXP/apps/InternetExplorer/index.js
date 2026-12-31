@@ -41,11 +41,11 @@ const PAGES = {
     url: 'http://www.geocities.com/late_night_clips/spanish-boys-kissing.htm',
     title: '404 Not Found — GeoCities',
   },
-  vatreni_news: {
-    key: 'vatreni_news',
-    file: 'vatreni-news.html',
-    url: 'http://www.vatreni-news.hr/2003/index.htm',
-    title: 'Vatreni News',
+  sportnet_hr: {
+    key: 'sportnet_hr',
+    file: 'sportnet-hr.html',
+    url: 'http://www.sportnet.hr',
+    title: 'sportnet.hr',
   },
 };
 
@@ -56,7 +56,7 @@ const RECENT_ADDRESSES = [
     label: 'http://www.geocities.com/late_night_clips/spanish-boys-kissing.htm',
     key: 'spanish_boys_kissing',
   },
-  { label: 'http://www.vatreni-news.hr/2003/index.htm', key: 'vatreni_news' },
+  { label: 'http://www.sportnet.hr', key: 'sportnet_hr' },
 ];
 
 const LUKA_AVATAR = 'https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg';
@@ -77,8 +77,8 @@ function resolveProfileKey(input) {
   ) {
     return 'spanish_boys_kissing';
   }
-  if (val.includes('vatreni')) {
-    return 'vatreni_news';
+  if (val.includes('sportnet')) {
+    return 'sportnet_hr';
   }
   if (
     val.includes('luka') ||
@@ -227,8 +227,8 @@ function InternetExplorer({ onClose }) {
       case 'Spanish boys kissing':
         navigateTo('spanish_boys_kissing');
         break;
-      case 'Vatreni News':
-        navigateTo('vatreni_news');
+      case 'sportnet.hr':
+        navigateTo('sportnet_hr');
         break;
       default:
     }
