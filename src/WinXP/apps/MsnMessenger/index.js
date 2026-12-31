@@ -27,7 +27,7 @@ const ICONS = {
   voiceClip: 'https://i.postimg.cc/BbpwTKZX/voice-clip.png',
 };
 
-const TOP_8_CONTACTS = [
+const CONTACTS = [
   { id: 'ramos444', name: 'ramos444', email: 'sergio@hotmail.com', status: 'Online' },
   { id: 'carliii_', name: 'carliii_', email: 'carliii@hotmail.com', status: 'Away' },
   { id: 'djdiora', name: 'djdiora', email: 'djdiora@hotmail.com', status: 'Online' },
@@ -63,7 +63,7 @@ const LUKA_TURNS = {
     },
     {
       luka: "I'm awake, relax... who else's photos would I even be looking at?",
-      sergio: '— ramos444 te ha enviado un zumbido —',
+      sergio: '— ramos444 has just sent you a nudge! —',
       sergioIsNudge: true,
       sergioFollowup: 'no sé, tú sabrás, q te veo muy entretenío',
     },
@@ -241,7 +241,7 @@ export default function MsnMessenger() {
   }, [selectedId, turnIndexByContact, signedIn, sergioTyping]);
 
   const activeContact =
-    TOP_8_CONTACTS.find((c) => c.id === selectedId) || TOP_8_CONTACTS[0];
+    CONTACTS.find((c) => c.id === selectedId) || CONTACTS[0];
   const messages = threads[activeContact.id] || [];
 
   function formatTime() {
@@ -255,7 +255,7 @@ export default function MsnMessenger() {
       ...prev,
       [activeContact.id]: [
         ...(prev[activeContact.id] || []),
-        { from: 'sistema', time: now, text },
+        { from: 'system', time: now, text },
       ],
     }));
   }
@@ -294,7 +294,7 @@ export default function MsnMessenger() {
           if (currentTurn.sergio) {
             if (currentTurn.sergioIsNudge) shakeAndBeep();
             additions.push({
-              from: currentTurn.sergioIsNudge ? 'sistema' : 'ramos444',
+              from: currentTurn.sergioIsNudge ? 'system' : 'ramos444',
               time: replyNow,
               text: currentTurn.sergio,
             });
@@ -339,14 +339,14 @@ export default function MsnMessenger() {
 
   function triggerNudge() {
     shakeAndBeep();
-    appendSystem('— Has enviado un zumbido —');
+    appendSystem('— You have just sent a nudge! —');
   }
 
   function clearHistory() {
     setThreads((prev) => ({ ...prev, [activeContact.id]: [] }));
     setTurnIndexByContact((prev) => ({ ...prev, [activeContact.id]: 0 }));
     setDraft('');
-    setNotice(`Historial de ${activeContact.name} limpiado.`);
+    setNotice(`Cleared ${activeContact.name} history.`);
   }
 
   return (
@@ -487,9 +487,9 @@ export default function MsnMessenger() {
 
             <div style={{ flex: 1, overflowY: 'auto', padding: 6, background: '#fff' }}>
               <div style={{ fontSize: 10, fontWeight: 'bold', color: '#1b4f9c', marginBottom: 4 }}>
-                Top 8 ({TOP_8_CONTACTS.length})
+                Contacts ({CONTACTS.length})
               </div>
-              {TOP_8_CONTACTS.map((c) => {
+              {CONTACTS.map((c) => {
                 const active = c.id === activeContact.id;
                 return (
                   <button
@@ -538,16 +538,16 @@ export default function MsnMessenger() {
                 I want to...
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 4 }}>
-                <button type="button" onClick={() => appendSystem('Invitación enviada.')} style={miniActionStyle}>
+                <button type="button" onClick={() => appendSystem('Invitation sent.')} style={miniActionStyle}>
                   <img src={ICONS.invite} alt="" style={icon12} /> Invite
                 </button>
-                <button type="button" onClick={() => appendSystem('Actividad iniciada.')} style={miniActionStyle}>
+                <button type="button" onClick={() => appendSystem('Activity started.')} style={miniActionStyle}>
                   <img src={ICONS.activities} alt="" style={icon12} /> Activities
                 </button>
-                <button type="button" onClick={() => appendSystem('Juego listo.')} style={miniActionStyle}>
+                <button type="button" onClick={() => appendSystem('Game ready.')} style={miniActionStyle}>
                   <img src={ICONS.games} alt="" style={icon12} /> Games
                 </button>
-                <button type="button" onClick={() => appendSystem('Regalo enviado.')} style={miniActionStyle}>
+                <button type="button" onClick={() => appendSystem('Gift sent.')} style={miniActionStyle}>
                   <img src={ICONS.gift} alt="" style={icon12} /> Gift
                 </button>
               </div>
@@ -601,7 +601,7 @@ export default function MsnMessenger() {
               </div>
               {messages.map((m, idx) => (
                 <div key={idx} style={{ marginBottom: 5 }}>
-                  {m.from === 'sistema' ? (
+                  {m.from === 'system' ? (
                     <em style={{ color: '#003399' }}>{m.text}</em>
                   ) : (
                     <>
@@ -629,16 +629,16 @@ export default function MsnMessenger() {
               <button type="button" onClick={() => { userEditedRef.current = true; setDraft((d) => `${d} ;)`); }} style={toolBtnStyle} title="Wink">
                 <img src={ICONS.wink} alt="Wink" style={icon14} />
               </button>
-              <button type="button" onClick={triggerNudge} style={toolBtnStyle} title="Zumbido">
+              <button type="button" onClick={triggerNudge} style={toolBtnStyle} title="Nudge">
                 <img src={ICONS.nudge} alt="Nudge" style={icon14} />
               </button>
-              <button type="button" onClick={() => appendSystem('Nota de voz enviada.')} style={toolBtnStyle} title="Voice clip">
+              <button type="button" onClick={() => appendSystem('Voice clip sent.')} style={toolBtnStyle} title="Voice clip">
                 <img src={ICONS.voiceClip} alt="Voice clip" style={icon14} />
               </button>
-              <button type="button" onClick={() => appendSystem('Boceto enviado.')} style={toolBtnStyle} title="Paint">
+              <button type="button" onClick={() => appendSystem('Sketch sent.')} style={toolBtnStyle} title="Paint">
                 <img src={ICONS.smallPaint} alt="Paint" style={icon14} />
               </button>
-              <button type="button" onClick={() => appendSystem(`${activeContact.name} bloqueado en sesión.`)} style={toolBtnStyle} title="Block">
+              <button type="button" onClick={() => appendSystem(`${activeContact.name} blocked for this session.`)} style={toolBtnStyle} title="Block">
                 <img src={ICONS.block} alt="Block" style={icon14} />
               </button>
             </div>
@@ -656,7 +656,7 @@ export default function MsnMessenger() {
                     sendMessage(e);
                   }
                 }}
-                placeholder={`Escribir a ${activeContact.name}...`}
+                placeholder={`Type a message to ${activeContact.name}...`}
                 style={{
                   flex: 1,
                   border: '1px solid #7f9db9',
