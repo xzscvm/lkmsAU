@@ -1,4 +1,4 @@
-import React, { useReducer, useRef, useCallback } from 'react';
+import React, { useReducer, useRef, useCallback, useEffect, useState } from 'react';
 import styled, { keyframes } from 'styled-components';
 import useMouse from 'react-use/lib/useMouse';
 
@@ -23,6 +23,31 @@ import Footer from './Footer';
 import Windows from './Windows';
 import Icons from './Icons';
 import { DashedBox } from 'components';
+
+const AU_STORAGE_KEYS = [
+  'lkms_msn_v2',
+  'lkms_sergio_comments_v3',
+  'lkms_cross_notifs_v1',
+  'lkms_luka_replies_v1',
+  'lkms_sergio_pics_v5',
+  'lkms_luka_pics_v3',
+];
+
+function clearAuStorageAndNotifyIframes() {
+  AU_STORAGE_KEYS.forEach(key => {
+    try {
+      localStorage.removeItem(key);
+    } catch (_) {}
+  });
+
+  window.dispatchEvent(new CustomEvent('lkms:reset-au'));
+
+  document.querySelectorAll('iframe').forEach(frame => {
+    try {
+      frame.contentWindow?.postMessage({ type: 'RESET_AU' }, '*');
+    } catch (_) {}
+  });
+}
 
 const initState = {
   apps: defaultAppState,
@@ -169,15 +194,41 @@ const reducer = (state, action = { type: '' }) => {
         ...state,
         powerState: POWER_STATE.START,
       };
+    case 'RESET_DESKTOP_AU':
+      return initState;
     default:
       return state;
   }
 };
 function WinXP() {
   const [state, dispatch] = useReducer(reducer, initState);
+  const [resetEpoch, setResetEpoch] = useState(0);
+  const resettingRef = useRef(false);
   const ref = useRef(null);
   const mouse = useMouse(ref);
   const focusedAppId = getFocusedAppId();
+
+  const triggerFullReset = useCallback(() => {
+    if (resettingRef.current) return;
+    resettingRef.current = true;
+    clearAuStorageAndNotifyIframes();
+    dispatch({ type: 'RESET_DESKTOP_AU' });
+    setResetEpoch(n => n + 1);
+    setTimeout(() => {
+      resettingRef.current = false;
+    }, 200);
+  }, []);
+
+  useEffect(() => {
+    function handleMessage(e) {
+      if (e.data && e.data.type === 'RESET_AU') {
+        triggerFullReset();
+      }
+    }
+    window.addEventListener('message', handleMessage);
+    return () => window.removeEventListener('message', handleMessage);
+  }, [triggerFullReset]);
+
   const onFocusApp = useCallback(id => {
     dispatch({ type: FOCUS_APP, payload: id });
   }, []);
@@ -244,7 +295,15 @@ function WinXP() {
       dispatch({ type: ADD_APP, payload: appSettings.Winamp });
     else if (o === 'Paint')
       dispatch({ type: ADD_APP, payload: appSettings.Paint });
-    else if (o === 'Log Off')
+    else if (o === 'Reset AU') {
+      if (
+        window.confirm(
+          '¿Reiniciar todo el AU y borrar chats, comentarios y fotos guardadas?',
+        )
+      ) {
+        triggerFullReset();
+      }
+    } else if (o === 'Log Off')
       dispatch({ type: POWER_OFF, payload: POWER_STATE.LOG_OFF });
     else if (o === 'Turn Off Computer')
       dispatch({ type: POWER_OFF, payload: POWER_STATE.TURN_OFF });
@@ -285,6 +344,7 @@ function WinXP() {
   }
   return (
     <Container
+      key={resetEpoch}
       ref={ref}
       onMouseUp={onMouseUpDesktop}
       onMouseDown={onMouseDownDesktop}
