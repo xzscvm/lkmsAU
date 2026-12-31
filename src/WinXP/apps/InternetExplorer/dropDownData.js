@@ -441,7 +441,7 @@ const Favorites = [
   },
   {
     type: 'item',
-    text: 'Vatreni News',
+    text: 'sportnet.hr',
     symbol: 'ie-paper',
   },
 ];
