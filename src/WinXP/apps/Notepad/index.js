@@ -4,8 +4,27 @@ import styled from 'styled-components';
 import { WindowDropDowns } from 'components';
 import dropDownData from './dropDownData';
 
+const DEFAULT_NOTE = [
+  '- burn cd for training',
+  '- remind sergio to fix his myspace top 8',
+  '- if anyone checks the cache: geocities link is dead anyway',
+  '',
+  'still cant spell half the stuff here without second guessing it',
+  'ask mom if the adapter works on the spanish plugs or if im borrowing one again',
+  'clear history before morning',
+  '',
+  'hr -> es (idk):',
+  '- spavam = duermo',
+  '- umoran = cansado',
+  '- kuci / doma = a casa??',
+  '- sutra = manana',
+  '- nemoj = no / ni se te ocurra',
+  '',
+  'also why does my spacebar stick when i type fast ugh',
+].join('\n');
+
 export default function Notepad({ onClose }) {
-  const [docText, setDocText] = useState('');
+  const [docText, setDocText] = useState(DEFAULT_NOTE);
   const [wordWrap, setWordWrap] = useState(false);
 
   function onClickOptionItem(item) {
