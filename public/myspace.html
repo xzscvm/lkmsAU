@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -256,6 +256,15 @@
       max-height: 360px;
       border: 1px solid #111;
     }
+    .ms-lightbox-close {
+      margin-top: 6px;
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      padding: 3px 8px;
+      border: 1px solid #111;
+      background: #d9d9d9;
+      cursor: pointer;
+    }
 
     @media (max-width: 820px) {
       .ms-shell {
@@ -317,7 +326,7 @@
                 <p><b>Luka Modrić</b><br />9/9/85</p>
                 <p>Male<br />Camas<br />SPAIN</p>
                 <span class="online-badge">● Online Now!</span>
-                <p style="margin-top:8px;">Last Login:<br />1/17/2002</p>
+                <p style="margin-top:8px;">Last Login:<br />1/17/2003</p>
               </div>
             </div>
             <div class="profile-sublinks">
@@ -418,19 +427,19 @@
                 <img src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
               </div>
               <div class="comment-text">
-                <div class="comment-date">1/16/2002</div>
+                <div class="comment-date">1/16/2003</div>
                 responde ya pesao
               </div>
             </div>
 
             <div class="comment-row">
               <div class="comment-user">
-                <a href="#">djdiora</a>
-                <img src="https://i.postimg.cc/HL7kNs3w/IMG-2817.jpg" alt="djdiora" />
+                <a href="#">carliii_</a>
+                <img src="https://i.postimg.cc/3JVX0WyR/IMG-2812.jpg" alt="carliii_" />
               </div>
               <div class="comment-text">
-                <div class="comment-date">1/14/2002</div>
-                brate, napokon si nabavio MySpace, a sad si u drugoj državi!? nabijem te...
+                <div class="comment-date">1/14/2003</div>
+                good pics!!
               </div>
             </div>
 
@@ -440,8 +449,19 @@
                 <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
               </div>
               <div class="comment-text">
-                <div class="comment-date">1/15/2002</div>
+                <div class="comment-date">1/15/2003</div>
                 el mejor nuevo mediocampistaaa
+              </div>
+            </div>
+
+            <div class="comment-row">
+              <div class="comment-user">
+                <a href="#">djdiora</a>
+                <img src="https://i.postimg.cc/HL7kNs3w/IMG-2817.jpg" alt="djdiora" />
+              </div>
+              <div class="comment-text">
+                <div class="comment-date">1/9/2003</div>
+                brate, napokon si nabavio MySpace, a sad si u drugoj državi!? nabijem te...
               </div>
             </div>
           </div>
@@ -454,15 +474,15 @@
     <div class="ms-modal">
       <div class="ms-modal-top">
         <span>lukamodric's Photo Album (My Pics)</span>
-        <button type="button" id="close-pics-modal">X</button>
+        <button type="button" id="close-pics-modal">Close</button>
       </div>
       <div class="ms-modal-body">
         <form id="ms-pic-form" class="ms-pic-toolbar">
-          <input type="text" id="ms-pic-url" placeholder="Pega URL de imagen (https://...)" />
-          <input type="text" id="ms-pic-caption" placeholder="Pie de foto (ej. entreno en Camas)" />
-          <button type="submit">Agregar URL</button>
+          <input type="text" id="ms-pic-url" placeholder="Paste image URL (https://...)" />
+          <input type="text" id="ms-pic-caption" placeholder="Caption (e.g. training in Camas)" />
+          <button type="submit">Add URL</button>
           <label style="cursor:pointer; border:1px solid #111; background:#d9d9d9; padding:3px 6px;">
-            Subir archivo
+            Upload file
             <input type="file" id="ms-pic-file" accept="image/*" style="display:none;" />
           </label>
         </form>
@@ -483,35 +503,35 @@
     });
 
     (function () {
-      var PICS_KEY = 'lkms_luka_pics_v2';
+      var PICS_KEY = 'lkms_luka_pics_v3';
       var DEFAULT_PICS = [
         {
+          url: 'https://i.postimg.cc/P5qnqmVh/IMG-2843.jpg',
+          caption: 'lukamodric - 1/16/2003'
+        },
+        {
           url: 'https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg',
-          caption: 'avatar principal - 1/17/2002'
+          caption: 'main avatar - 1/15/2003'
         },
         {
           url: 'https://i.postimg.cc/XYv6vw10/IMG-6932.jpg',
-          caption: 'lukamodric - 1/17/2002'
+          caption: 'camas walk - 1/13/2003'
         },
         {
           url: 'https://i.postimg.cc/6pQxQdbK/IMG-2842.jpg',
-          caption: 'lukamodric - 1/16/2002'
-        },
-        {
-          url: 'https://i.postimg.cc/P5qnqmVh/IMG-2843.jpg',
-          caption: 'lukamodric - 1/16/2002'
+          caption: 'after practice - 1/11/2003'
         },
         {
           url: 'https://i.postimg.cc/2S5N549N/IMG-2844.jpg',
-          caption: 'lukamodric - 1/15/2002'
+          caption: 'zadar throwback - 1/08/2003'
         },
         {
           url: 'https://i.postimg.cc/T3PvPr7Z/IMG-2845.jpg',
-          caption: 'lukamodric - 1/15/2002'
+          caption: 'hangout - 1/06/2003'
         },
         {
           url: 'https://i.postimg.cc/rwp2pSnB/IMG-2846.jpg',
-          caption: 'lukamodric - 1/14/2002'
+          caption: 'first week - 1/04/2003'
         }
       ];
 
@@ -548,32 +568,45 @@
       function renderPics() {
         var pics = loadPics();
         grid.innerHTML = '';
-        pics.forEach(function (pic) {
+        pics.forEach(function (pic, idx) {
           if (!isSafeUrl(pic.url)) return;
           var card = document.createElement('div');
           card.className = 'ms-pic-card';
 
           var img = document.createElement('img');
           img.src = pic.url;
-          img.alt = pic.caption || 'foto de luka';
+          img.alt = pic.caption || 'Luka photo';
 
           var cap = document.createElement('div');
           cap.className = 'ms-pic-caption';
-          cap.textContent = pic.caption || 'sin título';
+          cap.textContent = pic.caption || 'untitled';
 
           card.appendChild(img);
           card.appendChild(cap);
           card.addEventListener('click', function () {
             lightbox.style.display = 'block';
             lightbox.innerHTML = '';
+
             var big = document.createElement('img');
             big.src = pic.url;
-            big.alt = pic.caption || 'foto de luka';
+            big.alt = pic.caption || 'Luka photo';
+
             var txt = document.createElement('div');
             txt.className = 'ms-pic-caption';
-            txt.textContent = pic.caption || '';
+            txt.textContent = (pic.caption || 'untitled') + ' (' + (idx + 1) + '/' + pics.length + ')';
+
+            var closeLb = document.createElement('button');
+            closeLb.type = 'button';
+            closeLb.className = 'ms-lightbox-close';
+            closeLb.textContent = 'Close preview';
+            closeLb.addEventListener('click', function () {
+              lightbox.style.display = 'none';
+              lightbox.innerHTML = '';
+            });
+
             lightbox.appendChild(big);
             lightbox.appendChild(txt);
+            lightbox.appendChild(closeLb);
           });
           grid.appendChild(card);
         });
@@ -602,7 +635,7 @@
           var url = (urlInput.value || '').trim();
           if (!/^https?:\/\//i.test(url)) return;
           var pics = loadPics();
-          pics.unshift({ url: url, caption: (capInput.value || '').trim() || '1/17/2002' });
+          pics.unshift({ url: url, caption: (capInput.value || '').trim() || '1/17/2003' });
           savePics(pics);
           urlInput.value = '';
           capInput.value = '';
