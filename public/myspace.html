@@ -152,6 +152,28 @@
       background: #eee;
     }
 
+    .ms-notif-banner {
+      display: none;
+      background: #fff8cc;
+      border: 1.5px solid #111;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      font-size: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ms-notif-banner.is-visible { display: flex; }
+    .ms-notif-btn {
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      padding: 2px 7px;
+      border: 1px solid #111;
+      background: #d9d9d9;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
     .comment-row {
       display: flex;
       gap: 8px;
@@ -421,6 +443,13 @@
             <a href="#" style="font-size:10px; font-weight:normal;">Manage comments</a>
           </div>
           <div class="ms-card-body">
+            <div id="ms-notif-banner" class="ms-notif-banner">
+              <span id="ms-notif-text"></span>
+              <button type="button" id="ms-notif-dismiss" class="ms-notif-btn">Mark as read</button>
+            </div>
+
+            <div id="ms-luka-dynamic-comments"></div>
+
             <div class="comment-row">
               <div class="comment-user">
                 <a href="sergio.html">ramos444</a>
@@ -493,14 +522,99 @@
   </div>
 
   <script>
-    document.querySelectorAll('a[href*="sergio"]').forEach(function (link) {
-      link.addEventListener('click', function (e) {
-        if (window.parent && window.parent !== window) {
-          e.preventDefault();
-          window.parent.postMessage({ type: 'OPEN_PROFILE', profile: 'sergio' }, '*');
-        }
+    function bindSergioLinks(root) {
+      root.querySelectorAll('a[href*="sergio"]').forEach(function (link) {
+        link.addEventListener('click', function (e) {
+          if (window.parent && window.parent !== window) {
+            e.preventDefault();
+            window.parent.postMessage({ type: 'OPEN_PROFILE', profile: 'sergio' }, '*');
+          }
+        });
       });
-    });
+    }
+
+    bindSergioLinks(document);
+
+    (function () {
+      var NOTIF_KEY = 'lkms_cross_notifs_v1';
+      var REPLIES_KEY = 'lkms_luka_replies_v1';
+      var banner = document.getElementById('ms-notif-banner');
+      var bannerText = document.getElementById('ms-notif-text');
+      var dismissBtn = document.getElementById('ms-notif-dismiss');
+      var container = document.getElementById('ms-luka-dynamic-comments');
+
+      function readJson(key) {
+        try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; }
+      }
+      function writeJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
+      }
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;');
+      }
+
+      function syncReplies() {
+        var notifs = readJson(NOTIF_KEY);
+        var replies = readJson(REPLIES_KEY);
+        var unread = notifs.filter(function (n) { return n && n.unread; });
+
+        notifs.forEach(function (n) {
+          if (n && n.id && !replies.some(function (r) { return r && r.id === n.id; })) {
+            replies.unshift(n);
+          }
+        });
+        writeJson(REPLIES_KEY, replies);
+
+        if (container) {
+          container.innerHTML = replies.map(function (r) {
+            return (
+              '<div class="comment-row">' +
+                '<div class="comment-user">' +
+                  '<a href="sergio.html">' + escapeHtml(r.from || 'ramos444') + '</a>' +
+                  '<img src="' + escapeHtml(r.avatar || '') + '" alt="' + escapeHtml(r.from || 'ramos444') + '" />' +
+                '</div>' +
+                '<div class="comment-text">' +
+                  '<div class="comment-date">' + escapeHtml(r.date || '1/17/2003') + '</div>' +
+                  escapeHtml(r.text || '') +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+          bindSergioLinks(container);
+        }
+
+        if (banner && bannerText) {
+          if (unread.length > 0) {
+            bannerText.textContent = '● New comment from ' + unread[0].from + ' (' + unread[0].date + ')';
+            banner.classList.add('is-visible');
+          } else {
+            banner.classList.remove('is-visible');
+          }
+        }
+      }
+
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', function () {
+          var notifs = readJson(NOTIF_KEY).map(function (n) {
+            return Object.assign({}, n, { unread: false });
+          });
+          writeJson(NOTIF_KEY, notifs);
+          syncReplies();
+        });
+      }
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === NOTIF_KEY || e.key === REPLIES_KEY) syncReplies();
+      });
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'SERGIO_REPLIED_LUKA') syncReplies();
+      });
+
+      syncReplies();
+    })();
 
     (function () {
       var PICS_KEY = 'lkms_luka_pics_v3';
