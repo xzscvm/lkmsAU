@@ -22,7 +22,7 @@ import stop from 'assets/windowsIcons/stop.png';
 import windows from 'assets/windowsIcons/windows.png';
 import dropdown from 'assets/windowsIcons/dropdown.png';
 
-const PROFILES = {
+const PAGES = {
   luka: {
     key: 'luka',
     file: 'myspace.html',
@@ -34,6 +34,18 @@ const PROFILES = {
     file: 'sergio.html',
     url: 'http://www.myspace.com/ramos444',
     title: 'MySpace - ramos444',
+  },
+  spanish_boys_kissing: {
+    key: 'spanish_boys_kissing',
+    file: 'spanish-boys-kissing.html',
+    url: 'http://www.geocities.com/late_night_clips/spanish-boys-kissing.htm',
+    title: '404 Not Found — GeoCities',
+  },
+  vatreni_news: {
+    key: 'vatreni_news',
+    file: 'vatreni-news.html',
+    url: 'http://www.vatreni-news.hr/2003/index.htm',
+    title: 'Vatreni News',
   },
 };
 
@@ -47,6 +59,16 @@ function resolveProfileKey(input) {
     val.includes('sergio.html')
   ) {
     return 'sergio';
+  }
+  if (
+    val.includes('spanish-boys-kissing') ||
+    val.includes('spanish boys kissing') ||
+    val.includes('late_night_clips')
+  ) {
+    return 'spanish_boys_kissing';
+  }
+  if (val.includes('vatreni')) {
+    return 'vatreni_news';
   }
   if (
     val.includes('luka') ||
@@ -68,7 +90,7 @@ function InternetExplorer({ onClose }) {
     reloadToken: 0,
   });
   const currentKey = nav.history[nav.index] || 'luka';
-  const currentProfile = PROFILES[currentKey] || PROFILES.luka;
+  const currentProfile = PAGES[currentKey] || PAGES.luka;
 
   const [addressInput, setAddressInput] = useState(currentProfile.url);
   const [statusText, setStatusText] = useState('Done');
@@ -96,9 +118,9 @@ function InternetExplorer({ onClose }) {
     } catch (_) {}
   }, [commentsByProfile]);
 
-  function navigateTo(profileKey) {
-    const target = PROFILES[profileKey] ? profileKey : 'luka';
-    setStatusText(`Opening ${PROFILES[target].url}...`);
+  function navigateTo(pageKey) {
+    const target = PAGES[pageKey] ? pageKey : 'luka';
+    setStatusText(`Opening ${PAGES[target].url}...`);
     setNav(prev => {
       const current = prev.history[prev.index];
       if (current === target) {
@@ -170,6 +192,12 @@ function InternetExplorer({ onClose }) {
         break;
       case 'Back':
         goBack();
+        break;
+      case 'Spanish boys kissing':
+        navigateTo('spanish_boys_kissing');
+        break;
+      case 'Vatreni News':
+        navigateTo('vatreni_news');
         break;
       default:
     }
