@@ -49,6 +49,16 @@ const PAGES = {
   },
 };
 
+const RECENT_ADDRESSES = [
+  { label: 'http://www.myspace.com/lukamodric', key: 'luka' },
+  { label: 'http://www.myspace.com/ramos444', key: 'sergio' },
+  {
+    label: 'http://www.geocities.com/late_night_clips/spanish-boys-kissing.htm',
+    key: 'spanish_boys_kissing',
+  },
+  { label: 'http://www.vatreni-news.hr/2003/index.htm', key: 'vatreni_news' },
+];
+
 const LUKA_AVATAR = 'https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg';
 
 function resolveProfileKey(input) {
@@ -83,6 +93,7 @@ function resolveProfileKey(input) {
 
 function InternetExplorer({ onClose }) {
   const iframeRef = useRef(null);
+  const addressBarRef = useRef(null);
 
   const [nav, setNav] = useState({
     history: ['luka'],
@@ -93,6 +104,7 @@ function InternetExplorer({ onClose }) {
   const currentProfile = PAGES[currentKey] || PAGES.luka;
 
   const [addressInput, setAddressInput] = useState(currentProfile.url);
+  const [showAddressMenu, setShowAddressMenu] = useState(false);
   const [statusText, setStatusText] = useState('Done');
   const [showComments, setShowComments] = useState(false);
   const [commentText, setCommentText] = useState('');
@@ -118,8 +130,23 @@ function InternetExplorer({ onClose }) {
     } catch (_) {}
   }, [commentsByProfile]);
 
+  useEffect(() => {
+    if (!showAddressMenu) return;
+    function handleOutsideClick(e) {
+      if (
+        addressBarRef.current &&
+        !addressBarRef.current.contains(e.target)
+      ) {
+        setShowAddressMenu(false);
+      }
+    }
+    document.addEventListener('mousedown', handleOutsideClick);
+    return () => document.removeEventListener('mousedown', handleOutsideClick);
+  }, [showAddressMenu]);
+
   function navigateTo(pageKey) {
     const target = PAGES[pageKey] ? pageKey : 'luka';
+    setShowAddressMenu(false);
     setStatusText(`Opening ${PAGES[target].url}...`);
     setNav(prev => {
       const current = prev.history[prev.index];
@@ -154,11 +181,13 @@ function InternetExplorer({ onClose }) {
 
   function goBack() {
     if (!canGoBack) return;
+    setShowAddressMenu(false);
     setNav(prev => ({ ...prev, index: prev.index - 1 }));
   }
 
   function goForward() {
     if (!canGoForward) return;
+    setShowAddressMenu(false);
     setNav(prev => ({ ...prev, index: prev.index + 1 }));
   }
 
@@ -173,6 +202,7 @@ function InternetExplorer({ onClose }) {
 
   function onSubmitAddress(e) {
     if (e) e.preventDefault();
+    setShowAddressMenu(false);
     const matched = resolveProfileKey(addressInput);
     if (matched) {
       navigateTo(matched);
@@ -183,7 +213,8 @@ function InternetExplorer({ onClose }) {
   }
 
   function onClickOptionItem(item) {
-    switch (item) {
+    const label = typeof item === 'string' ? item : item && item.text;
+    switch (label) {
       case 'Close':
         onClose();
         break;
@@ -333,7 +364,11 @@ function InternetExplorer({ onClose }) {
           <img className="ie__function_bar__icon--margin12" src={msn} alt="" />
         </div>
       </section>
-      <form className="ie__address_bar" onSubmit={onSubmitAddress}>
+      <form
+        ref={addressBarRef}
+        className="ie__address_bar"
+        onSubmit={onSubmitAddress}
+      >
         <div className="ie__address_bar__title">Address</div>
         <div className="ie__address_bar__content">
           <img src={ie} alt="ie" className="ie__address_bar__content__img" />
@@ -342,15 +377,14 @@ function InternetExplorer({ onClose }) {
             className="ie__address_bar__input"
             value={addressInput}
             onChange={e => setAddressInput(e.target.value)}
+            onFocus={() => setShowAddressMenu(true)}
             aria-label="Address"
           />
           <img
             src={dropdown}
             alt="dropdown"
             className="ie__address_bar__content__img"
-            onClick={() =>
-              navigateTo(currentKey === 'luka' ? 'sergio' : 'luka')
-            }
+            onClick={() => setShowAddressMenu(prev => !prev)}
             style={{ cursor: 'pointer' }}
           />
         </div>
@@ -373,6 +407,24 @@ function InternetExplorer({ onClose }) {
             alt="links"
           />
         </div>
+        {showAddressMenu && (
+          <div className="ie__address_dropdown">
+            {RECENT_ADDRESSES.map(item => (
+              <button
+                key={item.key}
+                type="button"
+                className="ie__address_dropdown__item"
+                onClick={() => {
+                  setAddressInput(item.label);
+                  navigateTo(item.key);
+                }}
+              >
+                <img src={ie} alt="" />
+                <span>{item.label}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </form>
       <div className="ie__content">
         <div className="ie__content__inner">
@@ -590,6 +642,7 @@ const Div = styled.div`
     }
   }
   .ie__address_bar {
+    position: relative;
     border-top: 1px solid rgba(255, 255, 255, 0.7);
     height: 22px;
     font-size: 11px;
@@ -675,6 +728,44 @@ const Div = styled.div`
     width: 1px;
     background-color: rgba(0, 0, 0, 0.1);
     box-shadow: 1px 0 rgba(255, 255, 255, 0.7);
+  }
+  .ie__address_dropdown {
+    position: absolute;
+    top: 22px;
+    left: 52px;
+    right: 115px;
+    z-index: 30;
+    background: #fff;
+    border: 1px solid #7f9db9;
+    box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.2);
+    display: flex;
+    flex-direction: column;
+  }
+  .ie__address_dropdown__item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: none;
+    background: transparent;
+    padding: 4px 6px;
+    font-size: 11px;
+    text-align: left;
+    cursor: pointer;
+    color: #000;
+    img {
+      width: 13px;
+      height: 13px;
+      flex-shrink: 0;
+    }
+    span {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    &:hover {
+      background: #316ac5;
+      color: #fff;
+    }
   }
   .ie__content {
     flex: 1;
