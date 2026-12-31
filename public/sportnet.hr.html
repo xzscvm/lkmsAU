@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>sportnet.hr — Site Under Maintenance</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #0b162c repeating-linear-gradient(
+        45deg,
+        #0b162c,
+        #0b162c 12px,
+        #102040 12px,
+        #102040 24px
+      );
+      color: #f3f6ff;
+      font-family: "Trebuchet MS", Tahoma, Verdana, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+    .frame {
+      width: 100%;
+      max-width: 680px;
+      background: #ece9d8;
+      color: #111;
+      border: 3px solid #0054e3;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+    }
+    .titlebar {
+      background: linear-gradient(90deg, #0a246a, #3a6ea5);
+      color: #fff;
+      padding: 6px 10px;
+      font-size: 13px;
+      font-weight: bold;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .banner {
+      background: #c8102e;
+      color: #fff;
+      text-align: center;
+      padding: 14px 12px;
+      border-bottom: 3px solid #fff;
+    }
+    .banner h1 {
+      margin: 0;
+      font-size: 26px;
+      letter-spacing: 2px;
+      text-transform: lowercase;
+    }
+    .banner p {
+      margin: 4px 0 0;
+      font-size: 12px;
+      opacity: 0.95;
+    }
+    .marquee {
+      background: #111;
+      color: #ffd400;
+      font-family: "Courier New", monospace;
+      font-size: 12px;
+      padding: 6px 10px;
+      overflow: hidden;
+      white-space: nowrap;
+      border-bottom: 2px solid #7f9db9;
+    }
+    .marquee span {
+      display: inline-block;
+      padding-left: 100%;
+      animation: scroll-left 14s linear infinite;
+    }
+    @keyframes scroll-left {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-200%); }
+    }
+    .content {
+      padding: 18px;
+      line-height: 1.55;
+      font-size: 14px;
+    }
+    .box {
+      background: #fff;
+      border: 2px inset #d4d0c8;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .status-pill {
+      display: inline-block;
+      background: #fff3cd;
+      color: #664d03;
+      border: 1px solid #ffecb5;
+      padding: 2px 8px;
+      font-size: 12px;
+      font-weight: bold;
+      margin-bottom: 8px;
+    }
+    .bar-wrap {
+      width: 100%;
+      height: 18px;
+      background: #d4d0c8;
+      border: 2px inset #808080;
+      margin: 10px 0 6px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      width: 68%;
+      height: 100%;
+      background: repeating-linear-gradient(
+        -45deg,
+        #0054e3,
+        #0054e3 10px,
+        #3a86ff 10px,
+        #3a86ff 20px
+      );
+    }
+    .footer {
+      background: #d6e3f7;
+      border-top: 1px solid #8eaad6;
+      padding: 10px 14px;
+      font-size: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .btn {
+      background: #ece9d8;
+      color: #000;
+      border: 2px outset #fff;
+      padding: 4px 10px;
+      font-size: 12px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+  </style>
+</head>
+<body>
+  <main class="frame">
+    <div class="titlebar">
+      <span>sportnet.hr — Maintenance Notice</span>
+      <span>[503]</span>
+    </div>
+
+    <header class="banner">
+      <h1>sportnet.hr</h1>
+      <p>Croatian Sports Portal &amp; Matchday Archive</p>
+    </header>
+
+    <div class="marquee">
+      <span>*** NOTICE: SPORTNET.HR IS CURRENTLY UNDER MAINTENANCE *** ARCHIVE MIRROR OFFLINE *** CHECK BACK LATER ***</span>
+    </div>
+
+    <section class="content">
+      <div class="box">
+        <div class="status-pill">SITE UNDER MAINTENANCE</div>
+        <h2 style="margin: 4px 0 8px; font-size: 18px;">We’ll be right back.</h2>
+        <p style="margin: 0 0 10px;">
+          <strong>sportnet.hr</strong> is temporarily down for server upgrades, database cleanup,
+          and match-report reindexing. Cached articles and squad notes are unavailable in this mirror.
+        </p>
+        <div class="bar-wrap" aria-label="Maintenance progress">
+          <div class="bar-fill"></div>
+        </div>
+        <small style="color: #444;">Estimated progress: 68% — Error code: MAINT_503</small>
+      </div>
+
+      <p style="margin: 0; font-size: 12px; color: #333;">
+        If you came here from a notepad reminder or an old forum link, try reopening the desktop
+        or checking your local messages.
+      </p>
+    </section>
+
+    <footer class="footer">
+      <span>Best viewed in Internet Explorer 6 · 800×600</span>
+      <button class="btn" type="button" onclick="history.back()">Go Back</button>
+    </footer>
+  </main>
+</body>
+</html>
