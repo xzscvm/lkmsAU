@@ -21,7 +21,6 @@ import help from 'assets/windowsIcons/747(32x32).png';
 import search from 'assets/windowsIcons/299(32x32).png';
 import run from 'assets/windowsIcons/743(32x32).png';
 import lock from 'assets/windowsIcons/546(32x32).png';
-import user from 'assets/windowsIcons/user.png';
 import shut from 'assets/windowsIcons/310(32x32).png';
 import allProgramsIcon from 'assets/windowsIcons/all-programs.ico';
 import winamp from 'assets/windowsIcons/winamp.png';
@@ -39,7 +38,7 @@ function FooterMenu({ className, onClick }) {
   }
   return (
     <div className={className}>
-    <header>
+      <header>
         <img
           className="header__img"
           src="https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg"
@@ -179,6 +178,14 @@ function FooterMenu({ className, onClick }) {
         </div>
       </section>
       <footer>
+        <div
+          className="footer__item footer__item--reset"
+          onClick={() => onClick('Reset AU')}
+          title="Borrar chats, comentarios y fotos guardadas"
+        >
+          <span className="footer__reset-dot">↻</span>
+          <span>Reset AU</span>
+        </div>
         <div className="footer__item" onClick={() => onClick('Log Off')}>
           <img className="footer__item__img" src={lock} alt="" />
           <span>Log Off</span>
@@ -298,12 +305,14 @@ export default styled(FooterMenu)`
   }
   footer {
     display: flex;
-    align-self: flex-end;
     align-items: center;
-    justify-content: flex-end;
+    justify-content: space-between;
+    gap: 4px;
     color: #fff;
     height: 36px;
     width: 100%;
+    padding: 0 8px;
+    box-sizing: border-box;
     background: linear-gradient(
       to bottom,
       #4282d6 0%,
@@ -325,10 +334,13 @@ export default styled(FooterMenu)`
   }
 
   .footer__item {
-    padding: 3px;
+    padding: 3px 5px;
     display: flex;
-    margin-right: 10px;
     align-items: center;
+    cursor: pointer;
+    border-radius: 2px;
+    font-size: 10px;
+    white-space: nowrap;
     &:hover {
       background-color: rgba(60, 80, 210, 0.5);
     }
@@ -336,11 +348,24 @@ export default styled(FooterMenu)`
       transform: translate(1px, 1px);
     }
   }
+  .footer__item--reset {
+    background: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    font-weight: 700;
+    &:hover {
+      background-color: rgba(255, 255, 255, 0.25);
+    }
+  }
+  .footer__reset-dot {
+    font-size: 13px;
+    line-height: 1;
+    margin-right: 4px;
+  }
   .footer__item__img {
     border-radius: 3px;
-    margin-right: 2px;
-    width: 22px;
-    height: 22px;
+    margin-right: 3px;
+    width: 19px;
+    height: 19px;
   }
   .menu {
     display: flex;
