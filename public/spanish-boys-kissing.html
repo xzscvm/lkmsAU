@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 Not Found — GeoCities</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #dce6f5;
+      color: #111;
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      font-size: 12px;
+    }
+    .win {
+      max-width: 680px;
+      margin: 0 auto;
+      background: #ece9d8;
+      border: 2px solid #0054e3;
+    }
+    .titlebar {
+      background: linear-gradient(90deg, #0a246a, #3a6ea5);
+      color: #fff;
+      padding: 5px 10px;
+      font-weight: bold;
+      font-size: 12px;
+    }
+    .addr {
+      background: #fff;
+      border: 1px solid #7f9db9;
+      margin: 10px 12px 0;
+      padding: 5px 8px;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+      color: #003399;
+      word-break: break-all;
+    }
+    .page {
+      margin: 10px 12px 12px;
+      background: #fff;
+      border: 1px solid #7f9db9;
+      padding: 18px;
+      line-height: 1.5;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 18px;
+      color: #003399;
+    }
+    .err-box {
+      background: #f5f7fb;
+      border-left: 4px solid #0a246a;
+      padding: 10px 12px;
+      margin: 12px 0;
+      font-family: "Courier New", monospace;
+      font-size: 11px;
+    }
+    .btn {
+      background: #ece9d8;
+      border: 1px solid #7f9db9;
+      padding: 4px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      cursor: pointer;
+    }
+    .status {
+      margin-top: 10px;
+      font-size: 11px;
+      color: #990000;
+      min-height: 16px;
+    }
+    .footer {
+      margin-top: 16px;
+      padding-top: 10px;
+      border-top: 1px solid #d4d0c8;
+      font-size: 10px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="win">
+    <div class="titlebar">Internet Explorer — Cannot find server or DNS Error</div>
+    <div class="addr">http://www.geocities.com/late_night_clips/spanish-boys-kissing.htm</div>
+    <div class="page">
+      <h1>Error 404 — File Not Found</h1>
+      <p>
+        The requested GeoCities page could not be loaded. It may have been removed,
+        renamed, or is temporarily unavailable.
+      </p>
+
+      <div class="err-box">
+        HTTP/1.1 404 Not Found<br />
+        Server: GeoCities/2003<br />
+        Path: /late_night_clips/spanish-boys-kissing.htm
+      </div>
+
+      <button class="btn" type="button" onclick="triggerError()">Try again</button>
+      <div class="status" id="errStatus"></div>
+
+      <div class="footer">
+        Internet Explorer &bull; Offline / Archived AU snapshot
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function triggerError() {
+      const el = document.getElementById('errStatus');
+      el.textContent = 'Error: Connection timed out while contacting www.geocities.com (404).';
+    }
+  </script>
+</body>
+</html>
