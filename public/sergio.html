@@ -3,14 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MySpace.com - ramos444 - 16 - Male - CAMAS, ES</title>
+  <title>MySpace.com - lukamodric - 16 - Male - CAMAS, ES</title>
   <style>
     body {
-      background-color: #cfcfcf;
-      background-image: url("https://i.postimg.cc/G2D2NhLX/%E2%81%B0.jpg");
-      background-size: cover;
-      background-position: center;
-      background-attachment: fixed;
+      background-color: #ffffff;
       font-family: Verdana, Arial, Helvetica, sans-serif;
       font-size: 11px;
       margin: 0;
@@ -68,13 +64,13 @@
     .ms-right { flex: 1; min-width: 0; }
 
     .ms-card {
-      background-color: rgba(236, 236, 236, 0.82);
+      background-color: #f4f4f4;
       border: 1.5px solid #111;
       margin-bottom: 12px;
       box-sizing: border-box;
     }
     .ms-card-header {
-      background-color: rgba(205, 205, 205, 0.92);
+      background-color: #d9d9d9;
       border-bottom: 1px solid #111;
       padding: 4px 8px;
       font-weight: bold;
@@ -153,10 +149,32 @@
       background: #eee;
     }
 
+    .ms-notif-banner {
+      display: none;
+      background: #fff8cc;
+      border: 1.5px solid #111;
+      padding: 6px 10px;
+      margin-bottom: 10px;
+      font-size: 10px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ms-notif-banner.is-visible { display: flex; }
+    .ms-notif-btn {
+      font-family: Verdana, Arial, Helvetica, sans-serif;
+      font-size: 10px;
+      padding: 2px 7px;
+      border: 1px solid #111;
+      background: #d9d9d9;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
     .comment-row {
       display: flex;
       gap: 8px;
-      background-color: rgba(255, 255, 255, 0.55);
+      background-color: #ffffff;
       border: 1px solid #111;
       padding: 6px;
       margin-bottom: 8px;
@@ -179,31 +197,6 @@
     }
     .comment-text { flex: 1; font-size: 10px; }
     .comment-date { font-weight: bold; margin-bottom: 4px; color: #333; }
-
-    .ms-comment-form {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 10px;
-      align-items: center;
-    }
-    .ms-comment-input {
-      flex: 1;
-      font-family: Verdana, Arial, Helvetica, sans-serif;
-      font-size: 10px;
-      padding: 4px 6px;
-      border: 1px solid #111;
-      background: rgba(255, 255, 255, 0.9);
-    }
-    .ms-comment-btn {
-      font-family: Verdana, Arial, Helvetica, sans-serif;
-      font-size: 10px;
-      padding: 4px 8px;
-      border: 1px solid #111;
-      background: #d9d9d9;
-      cursor: pointer;
-      font-weight: bold;
-    }
-    .ms-comment-btn:hover { background: #e8e8e8; }
 
     .ms-modal-backdrop {
       display: none;
@@ -337,52 +330,52 @@
       </div>
     </div>
     <div class="ms-nav">
-      <a href="myspace.html">Home</a> | <a href="#">Browse</a> | <a href="#">Search</a> | <a href="#">Invite</a> | <a href="#">Mail</a> | <a href="#">Blog</a> | <a href="#">Music</a>
+      <a href="myspace.html">Home</a> | <a href="sergio.html">ramos444</a> | <a href="#">Browse</a> | <a href="#">Search</a> | <a href="#">Invite</a> | <a href="#">Mail</a> | <a href="#">Blog</a> | <a href="#">Music</a>
     </div>
 
     <div class="ms-grid">
       <div class="ms-left">
         <div class="ms-card">
           <div class="ms-card-body">
-            <h1 class="profile-name">ramos444</h1>
+            <h1 class="profile-name">lukamodric</h1>
             <div class="profile-top">
-              <img class="profile-pic" src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
+              <img class="profile-pic" src="https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg" alt="lukamodric" />
               <div class="profile-info">
-                <p><b>Sergio</b><br />3/30/86</p>
+                <p><b>Luka Modrić</b><br />9/9/85</p>
                 <p>Male<br />Camas<br />SPAIN</p>
                 <span class="online-badge">● Online Now!</span>
-                <p style="margin-top:8px;">Last Login:<br />1/15/2003</p>
+                <p style="margin-top:8px;">Last Login:<br />1/17/2003</p>
               </div>
             </div>
             <div class="profile-sublinks">
-              View my: <a href="#pics" id="open-sergio-pics-link">Pics</a> | <a href="#">Videos</a>
+              Edit my: <a href="#pics" id="open-pics-link">Pics</a> | <a href="#">Videos</a>
             </div>
           </div>
         </div>
 
         <div class="ms-card">
-          <div class="ms-card-header">Contacting ramos444</div>
+          <div class="ms-card-header">Manage My Profile</div>
           <div class="ms-card-body contact-grid">
-            <a href="#">Send Message</a>
-            <a href="#">Forward to Friend</a>
-            <a href="#">Add to Friends</a>
-            <a href="#">Add to Favorites</a>
-            <a href="#">Instant Message</a>
-            <a href="#">Block User</a>
-            <a href="#">Add to Group</a>
-            <a href="#">Rank User</a>
+            <a href="#">Edit Profile</a>
+            <a href="#pics" id="manage-pics-link">Manage Pics</a>
+            <a href="#">Edit Interests</a>
+            <a href="#">Manage Videos</a>
+            <a href="#">Account Settings</a>
+            <a href="#">Edit Top 8</a>
+            <a href="#">Friend Requests (2)</a>
+            <a href="#">My Bulletins</a>
           </div>
         </div>
 
         <div class="ms-card">
-          <div class="ms-card-header">ramos444's Interests</div>
+          <div class="ms-card-header">lukamodric's Interests</div>
           <div class="ms-card-body">
             <table class="interests-table">
-              <tr><td>General:</td><td>Football, Parties, and Rollerblading</td></tr>
-              <tr><td>Music:</td><td>Estopa, Mägo de Oz, and Oasis</td></tr>
-              <tr><td>Movies:</td><td>The Devil's Backbone, The Spanish Apartment, and Mondays in the Sun</td></tr>
-              <tr><td>Books:</td><td>Manolito Gafotas and Batman</td></tr>
-              <tr><td>Heroes:</td><td>Paolo Maldini</td></tr>
+              <tr><td>General:</td><td>Football and Skateboarding</td></tr>
+              <tr><td>Music:</td><td>Colonia, Karma, Daft Punk, and Basement Jaxx</td></tr>
+              <tr><td>Movies:</td><td>Kill Bill, Fine Dead Girls, and Fast and Furious</td></tr>
+              <tr><td>Books:</td><td>Dune</td></tr>
+              <tr><td>Heroes:</td><td>Zvonimir Boban, Ronaldo and Zidane</td></tr>
             </table>
           </div>
         </div>
@@ -390,55 +383,51 @@
 
       <div class="ms-right">
         <div class="ms-card network-banner">
-          ramos444 is in your extended network
+          You are logged in as lukamodric
         </div>
 
         <div class="ms-card">
-          <div class="ms-card-header">ramos444's Blurbs</div>
+          <div class="ms-card-header">lukamodric's Blurbs</div>
           <div class="ms-card-body">
             <p style="margin-top:0;"><b>About me:</b><br />
-            mejor defensor en camas<br />
-            6teen esp/eng<br />
-            TIENES EL PODER DE CREAR COSAS HERMOSAS</p>
+            ej i'm luka im a transfer student from zadar to camas :p i go to IES camas and play football<br />
+            i speak hrvatski, english, and bad spanish<br />
+            pozz</p>
             <p style="margin-bottom:0;"><b>Who I'd like to meet:</b><br />
-            chicos geniales y chicas lindas jajaja</p>
+            ppl from town kb</p>
           </div>
         </div>
 
         <div class="ms-card">
           <div class="ms-card-header">
-            <span>ramos444's Friend Space (Top 8)</span>
-            <span style="font-weight:normal; font-size:10px;">See all (541)</span>
+            <span>lukamodric's Friend Space (Top 8)</span>
+            <span style="font-weight:normal; font-size:10px;">See all (100)</span>
           </div>
           <div class="ms-card-body">
             <div class="top8-grid">
               <div class="friend-card">
-                <a href="#">mirian</a>
-                <img src="https://i.postimg.cc/25BSt8TZ/de6152c2ed36e11d1e2bcc7c4e7b7d4c.jpg" alt="mirian" />
+                <a href="sergio.html">ramos444</a>
+                <img src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
               </div>
               <div class="friend-card">
-                <a href="#">reneramos</a>
-                <img src="https://i.postimg.cc/pdnLSXkh/𝐷𝑎𝑝h𝑛𝑒-_tsu-en-Tik-Tok.jpg" alt="reneramos" />
+                <a href="#">carliii_</a>
+                <img src="https://i.postimg.cc/3JVX0WyR/IMG-2812.jpg" alt="carliii_" />
               </div>
               <div class="friend-card">
-                <a href="#">raúlalbiol</a>
-                <img src="https://i.postimg.cc/sXXwzqQv/Rau-l-Albiol.jpg" alt="raúlalbiol" />
+                <a href="#">djdiora</a>
+                <img src="https://i.postimg.cc/HL7kNs3w/IMG-2817.jpg" alt="djdiora" />
+              </div>
+              <div class="friend-card">
+                <a href="#">edusilva</a>
+                <img src="https://i.postimg.cc/zfRGQXpw/IMG-2822.jpg" alt="edusilva" />
               </div>
               <div class="friend-card">
                 <a href="#">nandot</a>
                 <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
               </div>
               <div class="friend-card">
-                <a href="#">ballercesc</a>
-                <img src="https://i.postimg.cc/Wb3jK11z/Cesc-Fabregas.jpg" alt="ballercesc" />
-              </div>
-              <div class="friend-card">
-                <a href="#">jnavas16</a>
-                <img src="https://i.postimg.cc/d0TVftn4/Jesus-Navas.jpg" alt="jnavas16" />
-              </div>
-              <div class="friend-card">
-                <a href="#">andrés</a>
-                <img src="https://i.postimg.cc/jjJS1dvN/Copia-de-(5)-3.jpg" alt="andrés" />
+                <a href="#">mandzkc</a>
+                <img src="https://i.postimg.cc/Zqy5QKjx/IMG-2824.jpg" alt="mandzkc" />
               </div>
             </div>
           </div>
@@ -446,30 +435,36 @@
 
         <div class="ms-card">
           <div class="ms-card-header">
-            <span>ramos444's friends comments</span>
-            <a href="#ms-comment-input" id="ms-add-comment-link" style="font-size:10px; font-weight:normal;">Add comment</a>
+            <span>lukamodric's friends comments</span>
+            <a href="#" style="font-size:10px; font-weight:normal;">Manage comments</a>
           </div>
           <div class="ms-card-body">
-            <form id="ms-comment-form" class="ms-comment-form">
-              <input
-                id="ms-comment-input"
-                class="ms-comment-input"
-                type="text"
-                placeholder="Write a comment as modric10_..."
-              />
-              <button type="submit" class="ms-comment-btn">Post Comment</button>
-            </form>
+            <div id="ms-notif-banner" class="ms-notif-banner">
+              <span id="ms-notif-text"></span>
+              <button type="button" id="ms-notif-dismiss" class="ms-notif-btn">Mark as read</button>
+            </div>
 
-            <div id="ms-dynamic-comments"></div>
+            <div id="ms-luka-dynamic-comments"></div>
 
             <div class="comment-row">
               <div class="comment-user">
-                <a href="myspace.html">modric10_</a>
-                <img src="https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg" alt="modric10_" />
+                <a href="sergio.html">ramos444</a>
+                <img src="https://i.postimg.cc/8CrzYPww/IMG-9282.jpg" alt="ramos444" />
               </div>
               <div class="comment-text">
-                <div class="comment-date">1/15/2003</div>
-                ok ok ya me pasé lol Ej, sta ima? ;)
+                <div class="comment-date">1/16/2003</div>
+                responde ya pesao
+              </div>
+            </div>
+
+            <div class="comment-row">
+              <div class="comment-user">
+                <a href="#">carliii_</a>
+                <img src="https://i.postimg.cc/3JVX0WyR/IMG-2812.jpg" alt="carliii_" />
+              </div>
+              <div class="comment-text">
+                <div class="comment-date">1/14/2003</div>
+                good pics!!
               </div>
             </div>
 
@@ -479,19 +474,19 @@
                 <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
               </div>
               <div class="comment-text">
-                <div class="comment-date">1/14/2003</div>
-                respóndeme tío, que te veo conectado
+                <div class="comment-date">1/15/2003</div>
+                el mejor nuevo mediocampistaaa
               </div>
             </div>
 
             <div class="comment-row">
               <div class="comment-user">
-                <a href="#">mirian</a>
-                <img src="https://i.postimg.cc/25BSt8TZ/de6152c2ed36e11d1e2bcc7c4e7b7d4c.jpg" alt="mirian" />
+                <a href="#">djdiora</a>
+                <img src="https://i.postimg.cc/HL7kNs3w/IMG-2817.jpg" alt="djdiora" />
               </div>
               <div class="comment-text">
-                <div class="comment-date">1/10/2003</div>
-                omg q feo es tu perfil jaja
+                <div class="comment-date">1/9/2003</div>
+                brate, napokon si nabavio MySpace, a sad si u drugoj državi!? nabijem te...
               </div>
             </div>
           </div>
@@ -500,203 +495,168 @@
     </div>
   </div>
 
-  <div id="ms-sergio-pics-modal" class="ms-modal-backdrop" aria-hidden="true">
+  <div id="ms-pics-modal" class="ms-modal-backdrop" aria-hidden="true">
     <div class="ms-modal">
       <div class="ms-modal-top">
-        <span>ramos444's Photo Album (Pics)</span>
-        <button type="button" id="close-sergio-pics-modal">Close</button>
+        <span>lukamodric's Photo Album (My Pics)</span>
+        <button type="button" id="close-pics-modal">Close</button>
       </div>
       <div class="ms-modal-body">
-        <form id="ms-sergio-pic-form" class="ms-pic-toolbar">
-          <input type="text" id="ms-sergio-pic-url" placeholder="Paste image URL (https://...)" />
-          <input type="text" id="ms-sergio-pic-caption" placeholder="Caption (e.g. evening in Camas)" />
+        <form id="ms-pic-form" class="ms-pic-toolbar">
+          <input type="text" id="ms-pic-url" placeholder="Paste image URL (https://...)" />
+          <input type="text" id="ms-pic-caption" placeholder="Caption (e.g. training in Camas)" />
           <button type="submit">Add URL</button>
           <label style="cursor:pointer; border:1px solid #111; background:#d9d9d9; padding:3px 6px;">
             Upload file
-            <input type="file" id="ms-sergio-pic-file" accept="image/*" style="display:none;" />
+            <input type="file" id="ms-pic-file" accept="image/*" style="display:none;" />
           </label>
         </form>
-        <div id="ms-sergio-pic-grid" class="ms-pic-grid"></div>
-        <div id="ms-sergio-pic-lightbox" class="ms-lightbox" style="display:none;"></div>
+        <div id="ms-pic-grid" class="ms-pic-grid"></div>
+        <div id="ms-pic-lightbox" class="ms-lightbox" style="display:none;"></div>
       </div>
     </div>
   </div>
 
   <script>
-    function bindProfileLinks(root) {
-      root.querySelectorAll('a[href*="myspace"]').forEach(function (link) {
+    function bindSergioLinks(root) {
+      root.querySelectorAll('a[href*="sergio"]').forEach(function (link) {
         link.addEventListener('click', function (e) {
           if (window.parent && window.parent !== window) {
             e.preventDefault();
-            window.parent.postMessage({ type: 'OPEN_PROFILE', profile: 'luka' }, '*');
+            window.parent.postMessage({ type: 'OPEN_PROFILE', profile: 'sergio' }, '*');
           }
         });
       });
     }
 
-    bindProfileLinks(document);
+    bindSergioLinks(document);
 
     (function () {
-      var STORAGE_KEY = 'lkms_sergio_comments_v3';
-      var AVATAR = 'https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg';
-      var LUKA_DRAFTS = [
-        'ok fair enough, that pic is actually decent ;)',
-        "okay so you're online here too and still ignoring me??",
-        'reply on MSN before I log off'
-      ];
-      var draftIdx = 0;
-      var form = document.getElementById('ms-comment-form');
-      var input = document.getElementById('ms-comment-input');
-      var addLink = document.getElementById('ms-add-comment-link');
-      var list = document.getElementById('ms-dynamic-comments');
-      var typingTimer = null;
-      var userEdited = false;
+      var NOTIF_KEY = 'lkms_cross_notifs_v1';
+      var REPLIES_KEY = 'lkms_luka_replies_v1';
+      var banner = document.getElementById('ms-notif-banner');
+      var bannerText = document.getElementById('ms-notif-text');
+      var dismissBtn = document.getElementById('ms-notif-dismiss');
+      var container = document.getElementById('ms-luka-dynamic-comments');
 
-      function stopTyping() {
-        if (typingTimer) {
-          clearInterval(typingTimer);
-          typingTimer = null;
-        }
+      function readJson(key) {
+        try { return JSON.parse(localStorage.getItem(key) || '[]'); } catch (_) { return []; }
       }
-
-      function startLukaTyping() {
-        if (!input || userEdited || typingTimer) return;
-        if (input.value && input.value.trim().length > 0) return;
-        var text = LUKA_DRAFTS[draftIdx % LUKA_DRAFTS.length];
-        var i = 0;
-        typingTimer = setInterval(function () {
-          if (userEdited) {
-            stopTyping();
-            return;
-          }
-          i += 1;
-          input.value = text.slice(0, i);
-          if (i >= text.length) {
-            stopTyping();
-          }
-        }, 36);
+      function writeJson(key, val) {
+        try { localStorage.setItem(key, JSON.stringify(val)); } catch (_) {}
       }
-
-      function loadComments() {
-        try {
-          return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-        } catch (_) {
-          return [];
-        }
-      }
-
-      function saveComments(items) {
-        try {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        } catch (_) {}
-      }
-
       function escapeHtml(str) {
-        return str
+        return String(str)
           .replace(/&/g, '&amp;')
           .replace(/</g, '&lt;')
           .replace(/>/g, '&gt;');
       }
 
-      function render() {
-        var items = loadComments();
-        list.innerHTML = items.map(function (c) {
-          return (
-            '<div class="comment-row">' +
-              '<div class="comment-user">' +
-                '<a href="myspace.html">modric10_</a>' +
-                '<img src="' + AVATAR + '" alt="modric10_" />' +
-              '</div>' +
-              '<div class="comment-text">' +
-                '<div class="comment-date">' + escapeHtml(c.date) + '</div>' +
-                escapeHtml(c.text) +
-              '</div>' +
-            '</div>'
-          );
-        }).join('');
-        bindProfileLinks(list);
+      function syncReplies() {
+        var notifs = readJson(NOTIF_KEY);
+        var replies = readJson(REPLIES_KEY);
+        var unread = notifs.filter(function (n) { return n && n.unread; });
+
+        notifs.forEach(function (n) {
+          if (n && n.id && !replies.some(function (r) { return r && r.id === n.id; })) {
+            replies.unshift(n);
+          }
+        });
+        writeJson(REPLIES_KEY, replies);
+
+        if (container) {
+          container.innerHTML = replies.map(function (r) {
+            return (
+              '<div class="comment-row">' +
+                '<div class="comment-user">' +
+                  '<a href="sergio.html">' + escapeHtml(r.from || 'ramos444') + '</a>' +
+                  '<img src="' + escapeHtml(r.avatar || '') + '" alt="' + escapeHtml(r.from || 'ramos444') + '" />' +
+                '</div>' +
+                '<div class="comment-text">' +
+                  '<div class="comment-date">' + escapeHtml(r.date || '1/17/2003') + '</div>' +
+                  escapeHtml(r.text || '') +
+                '</div>' +
+              '</div>'
+            );
+          }).join('');
+          bindSergioLinks(container);
+        }
+
+        if (banner && bannerText) {
+          if (unread.length > 0) {
+            bannerText.textContent = '● New comment from ' + unread[0].from + ' (' + unread[0].date + ')';
+            banner.classList.add('is-visible');
+          } else {
+            banner.classList.remove('is-visible');
+          }
+        }
       }
 
-      if (form && input && list) {
-        input.addEventListener('focus', function () {
-          startLukaTyping();
-        });
-        input.addEventListener('input', function () {
-          userEdited = true;
-          stopTyping();
-        });
-        if (addLink) {
-          addLink.addEventListener('click', function () {
-            input.focus();
-            startLukaTyping();
+      if (dismissBtn) {
+        dismissBtn.addEventListener('click', function () {
+          var notifs = readJson(NOTIF_KEY).map(function (n) {
+            return Object.assign({}, n, { unread: false });
           });
-        }
-        form.addEventListener('submit', function (e) {
-          e.preventDefault();
-          stopTyping();
-          var text = (input.value || '').trim();
-          if (!text) return;
-          var items = loadComments();
-          items.unshift({
-            text: text,
-            date: '1/17/2003'
-          });
-          saveComments(items);
-          draftIdx += 1;
-          userEdited = false;
-          input.value = '';
-          render();
+          writeJson(NOTIF_KEY, notifs);
+          syncReplies();
         });
-        render();
       }
+
+      window.addEventListener('storage', function (e) {
+        if (e.key === NOTIF_KEY || e.key === REPLIES_KEY) syncReplies();
+      });
+      window.addEventListener('message', function (e) {
+        if (e.data && e.data.type === 'SERGIO_REPLIED_LUKA') syncReplies();
+      });
+
+      syncReplies();
     })();
 
     (function () {
-      var PICS_KEY = 'lkms_sergio_pics_v5';
+      var PICS_KEY = 'lkms_luka_pics_v3';
       var DEFAULT_PICS = [
         {
-          url: 'https://i.postimg.cc/QdMZMp4z/IMG-2848.jpg',
-          caption: 'ramos444 - 1/17/2003'
+          url: 'https://i.postimg.cc/P5qnqmVh/IMG-2843.jpg',
+          caption: 'lukamodric - 1/16/2003'
         },
         {
-          url: 'https://i.postimg.cc/rwp2pSZm/IMG-2837.jpg',
-          caption: 'camas boy - 1/16/2003'
+          url: 'https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg',
+          caption: 'main avatar - 1/15/2003'
         },
         {
-          url: 'https://i.postimg.cc/rwp2pSZy/IMG-2838.jpg',
-          caption: 'beach day - 1/14/2003'
+          url: 'https://i.postimg.cc/XYv6vw10/IMG-6932.jpg',
+          caption: 'camas walk - 1/13/2003'
         },
         {
-          url: 'https://i.postimg.cc/Z5qzqrsq/IMG-2839.jpg',
-          caption: 'fan check - 1/12/2003'
+          url: 'https://i.postimg.cc/6pQxQdbK/IMG-2842.jpg',
+          caption: 'after practice - 1/11/2003'
         },
         {
-          url: 'https://i.postimg.cc/zGfYfn2z/IMG-2840.jpg',
-          caption: 'sleepy - 1/11/2003'
+          url: 'https://i.postimg.cc/2S5N549N/IMG-2844.jpg',
+          caption: 'zadar throwback - 1/08/2003'
         },
         {
-          url: 'https://i.postimg.cc/vZmwmWqN/IMG-2847.jpg',
-          caption: 'backseat - 1/09/2003'
+          url: 'https://i.postimg.cc/T3PvPr7Z/IMG-2845.jpg',
+          caption: 'hangout - 1/06/2003'
         },
         {
-          url: 'https://i.postimg.cc/T3PvPr7N/IMG-2849.jpg',
-          caption: 'with rene - 1/06/2003'
-        },
-        {
-          url: 'https://i.postimg.cc/fRbQbx21/IMG-2850.jpg',
-          caption: 'tree pose - 1/03/2003'
+          url: 'https://i.postimg.cc/rwp2pSnB/IMG-2846.jpg',
+          caption: 'first week - 1/04/2003'
         }
       ];
 
-      var openBtn = document.getElementById('open-sergio-pics-link');
-      var modal = document.getElementById('ms-sergio-pics-modal');
-      var closeBtn = document.getElementById('close-sergio-pics-modal');
-      var form = document.getElementById('ms-sergio-pic-form');
-      var urlInput = document.getElementById('ms-sergio-pic-url');
-      var capInput = document.getElementById('ms-sergio-pic-caption');
-      var fileInput = document.getElementById('ms-sergio-pic-file');
-      var grid = document.getElementById('ms-sergio-pic-grid');
-      var lightbox = document.getElementById('ms-sergio-pic-lightbox');
+      var openBtns = [
+        document.getElementById('open-pics-link'),
+        document.getElementById('manage-pics-link')
+      ].filter(Boolean);
+      var modal = document.getElementById('ms-pics-modal');
+      var closeBtn = document.getElementById('close-pics-modal');
+      var form = document.getElementById('ms-pic-form');
+      var urlInput = document.getElementById('ms-pic-url');
+      var capInput = document.getElementById('ms-pic-caption');
+      var fileInput = document.getElementById('ms-pic-file');
+      var grid = document.getElementById('ms-pic-grid');
+      var lightbox = document.getElementById('ms-pic-lightbox');
 
       function loadPics() {
         try {
@@ -725,7 +685,7 @@
 
           var img = document.createElement('img');
           img.src = pic.url;
-          img.alt = pic.caption || 'Sergio photo';
+          img.alt = pic.caption || 'Luka photo';
 
           var cap = document.createElement('div');
           cap.className = 'ms-pic-caption';
@@ -739,7 +699,7 @@
 
             var big = document.createElement('img');
             big.src = pic.url;
-            big.alt = pic.caption || 'Sergio photo';
+            big.alt = pic.caption || 'Luka photo';
 
             var txt = document.createElement('div');
             txt.className = 'ms-pic-caption';
@@ -762,20 +722,23 @@
         });
       }
 
-      if (openBtn && modal) {
-        openBtn.addEventListener('click', function (e) {
+      openBtns.forEach(function (btn) {
+        btn.addEventListener('click', function (e) {
           e.preventDefault();
+          if (!modal) return;
           modal.classList.add('is-open');
           modal.setAttribute('aria-hidden', 'false');
           renderPics();
         });
-      }
+      });
+
       if (closeBtn && modal) {
         closeBtn.addEventListener('click', function () {
           modal.classList.remove('is-open');
           modal.setAttribute('aria-hidden', 'true');
         });
       }
+
       if (form) {
         form.addEventListener('submit', function (e) {
           e.preventDefault();
@@ -789,6 +752,7 @@
           renderPics();
         });
       }
+
       if (fileInput) {
         fileInput.addEventListener('change', function () {
           var file = fileInput.files && fileInput.files[0];
@@ -812,4 +776,3 @@
   </script>
 </body>
 </html>
-
