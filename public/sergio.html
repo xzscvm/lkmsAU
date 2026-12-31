@@ -365,7 +365,7 @@
           <div class="ms-card-body contact-grid">
             <a href="#">Send Message</a>
             <a href="#">Forward to Friend</a>
-            <a href="#">Add to Friends</a>
+            <a href="#" id="ms-add-friend-link" style="color:#007700;">✓ Friends (modric10_)</a>
             <a href="#">Add to Favorites</a>
             <a href="#">Instant Message</a>
             <a href="#">Block User</a>
@@ -421,20 +421,24 @@
                 <img src="https://i.postimg.cc/pdnLSXkh/𝐷𝑎𝑝h𝑛𝑒-_tsu-en-Tik-Tok.jpg" alt="reneramos" />
               </div>
               <div class="friend-card">
-                <a href="#">raúlalbiol</a>
-                <img src="https://i.postimg.cc/sXXwzqQv/Rau-l-Albiol.jpg" alt="raúlalbiol" />
+                <a href="#">jnavas16</a>
+                <img src="https://i.postimg.cc/d0TVftn4/Jesus-Navas.jpg" alt="jnavas16" />
+              </div>
+              <div class="friend-card">
+                <a href="myspace.html">modric10_</a>
+                <img src="https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg" alt="modric10_" />
               </div>
               <div class="friend-card">
                 <a href="#">nandot</a>
                 <img src="https://i.postimg.cc/SKzxPNVG/IMG-2819.jpg" alt="nandot" />
               </div>
               <div class="friend-card">
-                <a href="#">ballercesc</a>
-                <img src="https://i.postimg.cc/Wb3jK11z/Cesc-Fabregas.jpg" alt="ballercesc" />
+                <a href="#">raúlalbiol</a>
+                <img src="https://i.postimg.cc/sXXwzqQv/Rau-l-Albiol.jpg" alt="raúlalbiol" />
               </div>
               <div class="friend-card">
-                <a href="#">jnavas16</a>
-                <img src="https://i.postimg.cc/d0TVftn4/Jesus-Navas.jpg" alt="jnavas16" />
+                <a href="#">ballercesc</a>
+                <img src="https://i.postimg.cc/Wb3jK11z/Cesc-Fabregas.jpg" alt="ballercesc" />
               </div>
               <div class="friend-card">
                 <a href="#">andrés</a>
@@ -537,14 +541,47 @@
     bindProfileLinks(document);
 
     (function () {
+      var FRIEND_KEY = 'lkms_sergio_friend_status_v1';
+      var link = document.getElementById('ms-add-friend-link');
+      if (!link) return;
+
+      function loadState() {
+        try {
+          var saved = localStorage.getItem(FRIEND_KEY);
+          if (saved === null) return true;
+          return saved === 'added';
+        } catch (_) {
+          return true;
+        }
+      }
+
+      function renderFriendLink(isAdded) {
+        link.textContent = isAdded ? '✓ Friends (modric10_)' : 'Add to Friends';
+        link.style.color = isAdded ? '#007700' : '';
+      }
+
+      var added = loadState();
+      renderFriendLink(added);
+
+      link.addEventListener('click', function (e) {
+        e.preventDefault();
+        added = !added;
+        try {
+          localStorage.setItem(FRIEND_KEY, added ? 'added' : 'removed');
+        } catch (_) {}
+        renderFriendLink(added);
+      });
+    })();
+
+    (function () {
       var STORAGE_KEY = 'lkms_sergio_comments_v3';
       var NOTIF_KEY = 'lkms_cross_notifs_v1';
       var AVATAR = 'https://i.postimg.cc/65wNX6Jf/IMG-8397.jpg';
       var SERGIO_AVATAR = 'https://i.postimg.cc/8CrzYPww/IMG-9282.jpg';
       var LUKA_DRAFTS = [
-        'ok fair enough, that pic is actually decent ;)',
-        "okay so you're online here too and still ignoring me??",
-        'reply on MSN before I log off'
+        'ok fair enough that pic is actually decent ;)',
+        "so you're online here too and still ignoring me ??",
+        'reply before i log off :P'
       ];
       var draftIdx = 0;
       var form = document.getElementById('ms-comment-form');
