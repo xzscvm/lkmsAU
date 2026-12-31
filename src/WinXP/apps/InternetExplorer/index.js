@@ -26,8 +26,8 @@ const PAGES = {
   luka: {
     key: 'luka',
     file: 'myspace.html',
-    url: 'http://www.myspace.com/lukamodric',
-    title: 'MySpace - lukamodric',
+    url: 'http://www.myspace.com/modric10_',
+    title: 'MySpace - modric10_',
   },
   sergio: {
     key: 'sergio',
@@ -38,7 +38,7 @@ const PAGES = {
   spanish_boys_kissing: {
     key: 'spanish_boys_kissing',
     file: 'spanish-boys-kissing.html',
-    url: 'http://www.geocities.com/late_night_clips/spanish-boys-kissing.htm',
+    url: 'http://www.geocities.com/late_night_clips/spanish-boys-kissing.html',
     title: '404 Not Found — GeoCities',
   },
   sportnet_hr: {
@@ -50,10 +50,10 @@ const PAGES = {
 };
 
 const RECENT_ADDRESSES = [
-  { label: 'http://www.myspace.com/lukamodric', key: 'luka' },
+  { label: 'http://www.myspace.com/modric10_', key: 'luka' },
   { label: 'http://www.myspace.com/ramos444', key: 'sergio' },
   {
-    label: 'http://www.geocities.com/late_night_clips/spanish-boys-kissing.htm',
+    label: 'http://www.geocities.com/late_night_clips/spanish-boys-kissing.html',
     key: 'spanish_boys_kissing',
   },
   { label: 'http://www.sportnet.hr', key: 'sportnet_hr' },
@@ -82,6 +82,7 @@ function resolveProfileKey(input) {
   }
   if (
     val.includes('luka') ||
+    val.includes('modric10_') ||
     val.includes('lukamodric') ||
     val.includes('myspace.html') ||
     val === 'home'
@@ -240,7 +241,7 @@ function InternetExplorer({ onClose }) {
     if (!trimmed) return;
     const entry = {
       id: Date.now(),
-      author: 'lukamodric',
+      author: 'modric10_',
       avatar: LUKA_AVATAR,
       text: trimmed,
       date: new Date().toLocaleString([], {
@@ -324,7 +325,7 @@ function InternetExplorer({ onClose }) {
             src={search}
             alt=""
           />
-          <span className="ie__function_bar__text">lukamodric</span>
+          <span className="ie__function_bar__text">modric10_</span>
         </div>
         <div
           className="ie__function_bar__button"
@@ -399,7 +400,7 @@ function InternetExplorer({ onClose }) {
           style={{ cursor: 'pointer' }}
         >
           <span className="ie__address_bar__links__text">
-            {currentKey === 'luka' ? 'ramos444' : 'lukamodric'}
+            {currentKey === 'luka' ? 'ramos444' : 'modric10_'}
           </span>
           <img
             className="ie__address_bar__links__img"
@@ -440,7 +441,7 @@ function InternetExplorer({ onClose }) {
           <aside className="ie__comments_drawer">
             <div className="ie__comments_drawer__header">
               <span>
-                Comments on <strong>{currentKey === 'luka' ? 'lukamodric' : 'ramos444'}</strong> (posting as <strong>lukamodric</strong>)
+                Comments on <strong>{currentKey === 'luka' ? 'modric10_' : 'ramos444'}</strong> (posting as <strong>modric10_</strong>)
               </span>
               <div>
                 {activeComments.length > 0 && (
@@ -464,7 +465,7 @@ function InternetExplorer({ onClose }) {
             <form className="ie__comments_drawer__form" onSubmit={handleAddComment}>
               <img
                 src={LUKA_AVATAR}
-                alt="lukamodric"
+                alt="modric10_"
                 className="ie__comments_drawer__avatar"
               />
               <input
@@ -473,7 +474,7 @@ function InternetExplorer({ onClose }) {
                 onChange={e => setCommentText(e.target.value)}
                 placeholder={
                   currentKey === 'sergio'
-                    ? 'Leave a comment on Sergio’s page as lukamodric...'
+                    ? 'Leave a comment on Sergio’s page as modric10_...'
                     : 'Leave a note on your own page...'
                 }
                 className="ie__comments_drawer__input"
