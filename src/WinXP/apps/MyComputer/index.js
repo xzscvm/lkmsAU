@@ -283,15 +283,27 @@ function MyComputer({ onClose }) {
               </div>
               <div className="com__content__right__card__content">
                 <div className="com__content__right__card__item--me">
-                  <img
-                    className="com__content__right__card__img"
-                    src={logo}
-                    alt="base ui"
-                  />
-                  <div className="com__content__right__card__text">
-                    Base XP UI: ShizukuIchi/winXP (MIT) · MySpace HTML &amp; AU
-                    by xzscvm
-                  </div>
+                  <a
+                    href="https://github.com/xzscvm/lkmsAU"
+                    target="_blank"
+                    rel="noreferrer"
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      color: 'inherit',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    <img
+                      className="com__content__right__card__img"
+                      src={logo}
+                      alt="base ui"
+                    />
+                    <div className="com__content__right__card__text">
+                      Base XP UI: ShizukuIchi/winXP (MIT) · Custom Interactive AU &amp;
+                      more edits by xzscvm (ipl1setsky on twt)
+                    </div>
+                  </a>
                 </div>
               </div>
             </div>
@@ -681,3 +693,4 @@ const Div = styled.div`
 `;
 
 export default MyComputer;
+      
