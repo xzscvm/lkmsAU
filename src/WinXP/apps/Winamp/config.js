@@ -1,6 +1,6 @@
 // Playlist de Luka (enero 2003)
 
-const album = "Luka's Mix 2003";
+const album = "luUuuka's mixxx 2003";
 
 export const initialTracks = [
   {
@@ -93,4 +93,23 @@ export const initialTracks = [
       album,
     },
   },
+  {
+    url: 'https://files.catbox.moe/xfzg6y.mp3',
+    duration: 210,
+    metaData: {
+      title: 'Vino Tinto',
+      artist: 'Estopa',
+      album,
+    },
+  },
+  {
+    url: 'https://files.catbox.moe/r1ez8k.mp3',
+    duration: 240,
+    metaData: {
+      title: 'O jednoj mladosti',
+      artist: 'Josipa Lisac',
+      album,
+    },
+  },
 ];
+
