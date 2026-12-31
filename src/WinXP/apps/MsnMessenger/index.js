@@ -28,30 +28,30 @@ const ICONS = {
 };
 
 const CONTACTS = [
-  { id: 'ramos444', name: 'ramos444', email: 'sergio@hotmail.com', status: 'Online' },
-  { id: 'carliii_', name: 'carliii_', email: 'carliii@hotmail.com', status: 'Away' },
-  { id: 'djdiora', name: 'djdiora', email: 'djdiora@hotmail.com', status: 'Online' },
-  { id: 'edusilva', name: 'edusilva', email: 'edusilva@hotmail.com', status: 'Offline' },
-  { id: 'nandot', name: 'nandot', email: 'nandot@hotmail.com', status: 'Busy' },
+  { id: 'ramos444', name: 'ramos444', email: 's4ramos@hotmail.com', status: 'Online' },
+  { id: 'carliii_', name: 'carliii_', email: 'vedcarliii@hotmail.com', status: 'Away' },
+  { id: 'djdiora', name: 'djdiora', email: 'djd1ora@hotmail.com', status: 'Online' },
+  { id: 'edusilva', name: 'edusilva', email: 'edusilva000@hotmail.com', status: 'Offline' },
+  { id: 'nandot', name: 'nandot', email: 'nandotorres9@hotmail.com', status: 'Busy' },
   { id: 'mandzkc', name: 'mandzkc', email: 'mandzkc@hotmail.com', status: 'Offline' },
 ];
 
 const DEFAULT_THREADS = {
   ramos444: [
-    { from: 'ramos444', time: '01:14', text: 'responde ya pesao, q te veo en el myspace' },
+    { from: 'ramos444', time: '01:14', text: 'responde ya pesao q te veo en el myspace' },
   ],
   carliii_: [
-    { from: 'carliii_', time: 'ayer', text: 'Nedostaješ mi, Luka' },
+    { from: 'carliii_', time: 'ayer', text: 'nedostaješ mi, Luka' },
   ],
   djdiora: [],
   edusilva: [
     { from: 'edusilva', time: '1/15', text: 'hey man, still got that mix CD from training?' },
   ],
   nandot: [
-    { from: 'nandot', time: '1/16', text: 'el mejor nuevo mediocampistaaa' },
+    { from: 'nandot', time: '1/16', text: 'el mejor nuevo mediocampistaaa!!! :*' },
   ],
   mandzkc: [
-    { from: 'mandzkc', time: '1/15', text: 'Dečki te nedostaju, brate' },
+    { from: 'mandzkc', time: '1/15', text: 'dečki te nedostaju, brate' },
   ],
 };
 
@@ -62,14 +62,18 @@ const LUKA_TURNS = {
       sergio: 'ya bueno, pero no te duermas que luego no contestas',
     },
     {
-      luka: "I'm awake, relax... who else's photos would I even be looking at?",
+      luka: "im awake, relax... who else's photos would i even be looking at?",
       sergio: '— ramos444 has just sent you a nudge! —',
       sergioIsNudge: true,
       sergioFollowup: 'no sé, tú sabrás, q te veo muy entretenío',
     },
     {
-      luka: 'stop being dramatic, come here and send a nudge if you miss me that much',
-      sergio: 'no me digas dos veces lo del zumbido eh',
+      lukaFakeDraft: 'what',
+      luka: 'stop being dramatic',
+      lukaFollowup: 'come here and send a nudge if you miss me that much :P',
+      lukaFollowupDelay: 850,
+      sergio: 'no me digas dos veces lo del zumbido eeeeh',
+      sergioDelay: 1950,
     },
     {
       luka: 'going to bed soon',
@@ -77,46 +81,37 @@ const LUKA_TURNS = {
     },
     {
       luka: '?',
-      sergio: 'noooooooooo',
+      sergio: 'wait lukita noooooooooo',
     },
     {
-      luka: 'chau',
-      sergio: 'vale, luego te escribo',
+      luka: 'bye...',
+      sergio: 'vale, luego te escribo :*',
+      sergioFollowup: 'sleep well!!',
+      lukaFollowup: '<3',
+      lukaFollowupDelay: 900,
     },
   ],
   carliii_: [
-    {
-      luka: 'miss you too man, still feels weird not having you around',
-      sergio: null,
-    },
+    { luka: 'miss you too, still feels weird not having you around', sergio: null },
   ],
   djdiora: [
-    {
-      luka: 'hey, you around?',
-      sergio: null,
-    },
+    { luka: 'hey, you around?', sergio: null },
   ],
   edusilva: [
-    {
-      luka: 'yeah still got it in my bag',
-      sergio: null,
-    },
+    { luka: 'yeah still got it in my bag', sergio: null },
   ],
   nandot: [
-    {
-      luka: 'haha appreciate it man, talk soon',
-      sergio: null,
-    },
+    { luka: 'haha appreciate it man, talk soon', sergio: null },
   ],
   mandzkc: [
-    {
-      luka: "tell the boys I miss them too, we'll catch up soon",
-      sergio: null,
-    },
+    { luka: "tell the boys i miss them too, we'll catch up soon", sergio: null },
   ],
 };
 
-const SERGIO_END_LINE = "eh, weren't you leaving?";
+const EXTRA_SERGIO_REPLIES = [
+  "eh, weren't you leaving?",
+  "go to sleep lukita or you're gonna fall asleep in class",
+];
 
 function getStatusIcon(status) {
   if (status === 'Online') return ICONS.online;
@@ -166,6 +161,7 @@ export default function MsnMessenger() {
   const [threads, setThreads] = useState(loadThreads);
   const [draft, setDraft] = useState('');
   const [turnIndexByContact, setTurnIndexByContact] = useState({});
+  const [extraReplyCount, setExtraReplyCount] = useState(0);
   const [fontSize, setFontSize] = useState(11);
   const [nudge, setNudge] = useState(false);
   const [notice, setNotice] = useState('');
@@ -173,6 +169,7 @@ export default function MsnMessenger() {
 
   const typingTimerRef = useRef(null);
   const replyTimerRef = useRef(null);
+  const followupTimerRef = useRef(null);
   const nudgeTimerRef = useRef(null);
   const userEditedRef = useRef(false);
 
@@ -184,8 +181,9 @@ export default function MsnMessenger() {
 
   useEffect(() => {
     return () => {
-      if (typingTimerRef.current) clearInterval(typingTimerRef.current);
+      if (typingTimerRef.current) clearTimeout(typingTimerRef.current);
       if (replyTimerRef.current) clearTimeout(replyTimerRef.current);
+      if (followupTimerRef.current) clearTimeout(followupTimerRef.current);
       if (nudgeTimerRef.current) clearTimeout(nudgeTimerRef.current);
     };
   }, []);
@@ -204,7 +202,7 @@ export default function MsnMessenger() {
     const turn = turns[idx];
 
     if (typingTimerRef.current) {
-      clearInterval(typingTimerRef.current);
+      clearTimeout(typingTimerRef.current);
       typingTimerRef.current = null;
     }
 
@@ -214,27 +212,41 @@ export default function MsnMessenger() {
     }
 
     userEditedRef.current = false;
-    const fullText = turn.luka;
-    let i = 0;
+    const steps = [];
+
+    if (turn.lukaFakeDraft) {
+      for (let i = 1; i <= turn.lukaFakeDraft.length; i += 1) {
+        steps.push({ text: turn.lukaFakeDraft.slice(0, i), delay: 45 });
+      }
+      steps.push({ text: turn.lukaFakeDraft, delay: 420 });
+      for (let i = turn.lukaFakeDraft.length - 1; i >= 0; i -= 1) {
+        steps.push({ text: turn.lukaFakeDraft.slice(0, i), delay: 60 });
+      }
+      steps.push({ text: '', delay: 220 });
+    }
+
+    for (let i = 1; i <= turn.luka.length; i += 1) {
+      steps.push({ text: turn.luka.slice(0, i), delay: 34 });
+    }
+
+    let stepIdx = 0;
     setDraft('');
 
-    typingTimerRef.current = setInterval(() => {
-      if (userEditedRef.current) {
-        clearInterval(typingTimerRef.current);
-        typingTimerRef.current = null;
-        return;
+    const runStep = () => {
+      if (userEditedRef.current || stepIdx >= steps.length) return;
+      const current = steps[stepIdx];
+      stepIdx += 1;
+      setDraft(current.text);
+      if (stepIdx < steps.length) {
+        typingTimerRef.current = setTimeout(runStep, current.delay);
       }
-      i += 1;
-      setDraft(fullText.slice(0, i));
-      if (i >= fullText.length) {
-        clearInterval(typingTimerRef.current);
-        typingTimerRef.current = null;
-      }
-    }, 34);
+    };
+
+    typingTimerRef.current = setTimeout(runStep, 80);
 
     return () => {
       if (typingTimerRef.current) {
-        clearInterval(typingTimerRef.current);
+        clearTimeout(typingTimerRef.current);
         typingTimerRef.current = null;
       }
     };
@@ -266,7 +278,7 @@ export default function MsnMessenger() {
     if (!text || sergioTyping) return;
 
     if (typingTimerRef.current) {
-      clearInterval(typingTimerRef.current);
+      clearTimeout(typingTimerRef.current);
       typingTimerRef.current = null;
     }
 
@@ -283,8 +295,45 @@ export default function MsnMessenger() {
     setDraft('');
 
     if (targetId === 'ramos444') {
-      setSergioTyping(true);
+      const hasTurn = Boolean(currentTurn);
+      const extraLine = !hasTurn ? EXTRA_SERGIO_REPLIES[extraReplyCount] : null;
+
+      if (!hasTurn && !extraLine) {
+        return;
+      }
+
+      const isNudgeTurn = Boolean(currentTurn && currentTurn.lukaFollowup && currentTurn.sergio);
+
       if (replyTimerRef.current) clearTimeout(replyTimerRef.current);
+      if (followupTimerRef.current) clearTimeout(followupTimerRef.current);
+
+      if (isNudgeTurn) {
+        followupTimerRef.current = setTimeout(() => {
+          setThreads((prev) => ({
+            ...prev,
+            ramos444: [
+              ...(prev.ramos444 || []),
+              { from: 'modric10_', time: formatTime(), text: currentTurn.lukaFollowup },
+            ],
+          }));
+          setSergioTyping(true);
+        }, currentTurn.lukaFollowupDelay || 850);
+
+        replyTimerRef.current = setTimeout(() => {
+          setThreads((prev) => ({
+            ...prev,
+            ramos444: [
+              ...(prev.ramos444 || []),
+              { from: 'ramos444', time: formatTime(), text: currentTurn.sergio },
+            ],
+          }));
+          setTurnIndexByContact((prev) => ({ ...prev, ramos444: currentIdx + 1 }));
+          setSergioTyping(false);
+        }, currentTurn.sergioDelay || 1950);
+        return;
+      }
+
+      setSergioTyping(true);
 
       replyTimerRef.current = setTimeout(() => {
         const replyNow = formatTime();
@@ -306,11 +355,11 @@ export default function MsnMessenger() {
               text: currentTurn.sergioFollowup,
             });
           }
-        } else {
+        } else if (extraLine) {
           additions.push({
             from: 'ramos444',
             time: replyNow,
-            text: SERGIO_END_LINE,
+            text: extraLine,
           });
         }
 
@@ -321,11 +370,25 @@ export default function MsnMessenger() {
           }));
         }
 
-        if (currentIdx < turns.length) {
+        if (currentTurn && currentTurn.lukaFollowup) {
+          followupTimerRef.current = setTimeout(() => {
+            setThreads((prev) => ({
+              ...prev,
+              ramos444: [
+                ...(prev.ramos444 || []),
+                { from: 'modric10_', time: formatTime(), text: currentTurn.lukaFollowup },
+              ],
+            }));
+          }, currentTurn.lukaFollowupDelay || 900);
+        }
+
+        if (currentTurn) {
           setTurnIndexByContact((prev) => ({
             ...prev,
             ramos444: currentIdx + 1,
           }));
+        } else {
+          setExtraReplyCount((prev) => prev + 1);
         }
         setSergioTyping(false);
       }, 1250);
@@ -345,6 +408,7 @@ export default function MsnMessenger() {
   function clearHistory() {
     setThreads((prev) => ({ ...prev, [activeContact.id]: [] }));
     setTurnIndexByContact((prev) => ({ ...prev, [activeContact.id]: 0 }));
+    if (activeContact.id === 'ramos444') setExtraReplyCount(0);
     setDraft('');
     setNotice(`Cleared ${activeContact.name} history.`);
   }
